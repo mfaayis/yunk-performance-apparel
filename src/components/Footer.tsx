@@ -1,13 +1,9 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { YunkWordmark } from './Icons';
+import { AppLink } from '../lib/router';
 
-interface FooterProps {
-  onSelectCategory: (category: string) => void;
-  onOpenModal: (modal: 'story' | 'technology' | 'sustainability' | 'contact' | 'faqs' | 'shipping' | 'size-guide') => void;
-}
-
-export function Footer({ onSelectCategory, onOpenModal }: FooterProps) {
+export function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState('');
@@ -31,9 +27,9 @@ export function Footer({ onSelectCategory, onOpenModal }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Col 1: Brand */}
           <div className="lg:col-span-3">
-            <a href="#top" className="inline-block text-white" aria-label="YUNK Home">
+            <AppLink to="/" className="inline-block text-white" aria-label="YUNK Home">
               <YunkWordmark className="h-[18px]" />
-            </a>
+            </AppLink>
             <p className="mt-4 text-[12.5px] leading-[1.65] text-white/55 max-w-[215px]">
               Performance apparel for training, recovery and everyday life.
             </p>
@@ -46,20 +42,16 @@ export function Footer({ onSelectCategory, onOpenModal }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-[12.5px] text-white/55">
               {[
-                { label: 'New Arrivals', value: 'New' },
-                { label: 'T-Shirts', value: 'T-Shirts' },
-                { label: 'Tanks', value: 'Tanks' },
-                { label: 'Bottoms', value: 'Bottoms' },
-                { label: 'Accessories', value: 'All' },
+                { label: 'New Arrivals', to: '/shop/new' },
+                { label: 'T-Shirts', to: '/shop/t-shirts' },
+                { label: 'Tanks', to: '/shop/tanks' },
+                { label: 'Bottoms', to: '/shop/bottoms' },
+                { label: 'Shop All', to: '/shop' },
               ].map((item) => (
                 <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectCategory(item.value)}
-                    className="hover:text-white transition-colors"
-                  >
+                  <AppLink to={item.to} className="hover:text-white transition-colors">
                     {item.label}
-                  </button>
+                  </AppLink>
                 </li>
               ))}
             </ul>
@@ -72,40 +64,24 @@ export function Footer({ onSelectCategory, onOpenModal }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-[12.5px] text-white/55">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('story')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/story" className="hover:text-white transition-colors">
                   Our Story
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('technology')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/technology" className="hover:text-white transition-colors">
                   Technology
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('sustainability')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/sustainability" className="hover:text-white transition-colors">
                   Sustainability
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('contact')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/contact" className="hover:text-white transition-colors">
                   Contact
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -117,40 +93,24 @@ export function Footer({ onSelectCategory, onOpenModal }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-[12.5px] text-white/55">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('faqs')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/faqs" className="hover:text-white transition-colors">
                   FAQs
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('shipping')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/shipping" className="hover:text-white transition-colors">
                   Shipping
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('shipping')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/shipping" className="hover:text-white transition-colors">
                   Returns
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('size-guide')}
-                  className="hover:text-white transition-colors"
-                >
+                <AppLink to="/size-guide" className="hover:text-white transition-colors">
                   Size Guide
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -209,10 +169,8 @@ export function Footer({ onSelectCategory, onOpenModal }: FooterProps) {
           <p className="text-[11.5px] text-white/45">© 2026 YUNK®. All rights reserved.</p>
 
           <div className="flex items-center gap-5 text-white/70">
-            {/* Instagram */}
-            <button
-              type="button"
-              onClick={() => onOpenModal('contact')}
+            <AppLink
+              to="/contact"
               aria-label="YUNK on Instagram"
               className="hover:text-white transition-colors"
             >
@@ -221,31 +179,27 @@ export function Footer({ onSelectCategory, onOpenModal }: FooterProps) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
               </svg>
-            </button>
+            </AppLink>
 
-            {/* YouTube */}
-            <button
-              type="button"
-              onClick={() => onOpenModal('contact')}
+            <AppLink
+              to="/contact"
               aria-label="YUNK on YouTube"
               className="hover:text-white transition-colors"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-[18px] h-[18px]">
                 <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z" />
               </svg>
-            </button>
+            </AppLink>
 
-            {/* Spotify */}
-            <button
-              type="button"
-              onClick={() => onOpenModal('contact')}
+            <AppLink
+              to="/contact"
               aria-label="YUNK Training Playlists on Spotify"
               className="hover:text-white transition-colors"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.43a.62.62 0 0 1-.85.2c-2.34-1.43-5.28-1.75-8.75-.96a.62.62 0 1 1-.27-1.22c3.8-.87 7.05-.49 9.67 1.12a.62.62 0 0 1 .2.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.77-2.12-9.94-1.16a.78.78 0 1 1-.45-1.49c3.62-1.1 8.13-.57 11.2 1.32a.78.78 0 0 1 .26 1.07Zm.1-2.83C14.7 8.97 9.4 8.79 6.32 9.73a.94.94 0 1 1-.54-1.8c3.53-1.07 9.38-.86 13.09 1.34a.94.94 0 0 1-.97 1.61Z" />
               </svg>
-            </button>
+            </AppLink>
           </div>
         </div>
       </div>

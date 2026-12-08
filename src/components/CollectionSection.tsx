@@ -1,19 +1,16 @@
 import React, { useState } from 'react';
 import { ArrowRight, ArrowLeft, Plus } from 'lucide-react';
 import { Product, formatINR } from '../data/catalog';
+import { AppLink } from '../lib/router';
 
 interface CollectionSectionProps {
   products: Product[];
-  onOpenProduct: (product: Product, variantIndex: number) => void;
   onQuickAdd: (product: Product, variantIndex: number) => void;
-  onShopAll: () => void;
 }
 
 export function CollectionSection({
   products,
-  onOpenProduct,
   onQuickAdd,
-  onShopAll,
 }: CollectionSectionProps) {
   const [pageStart, setPageStart] = useState(0);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, number>>({});
@@ -56,14 +53,13 @@ export function CollectionSection({
               Training apparel designed for comfort, mobility and style.
             </p>
 
-            <button
-              type="button"
-              onClick={onShopAll}
+            <AppLink
+              to="/shop"
               className="mt-7 bg-[#0B0B0B] hover:bg-[#232325] text-white px-7 py-3.5 rounded-[5px] text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center gap-3.5 transition-colors whitespace-nowrap"
             >
               <span>SHOP ALL</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-            </button>
+            </AppLink>
           </div>
 
           {/* Right Product Grid + Carousel Arrow */}
@@ -72,30 +68,26 @@ export function CollectionSection({
               {visibleProducts.map((product) => {
                 const variantIdx = selectedVariants[product.id] ?? 0;
                 const activeVariant = product.variants[variantIdx] ?? product.variants[0];
+                const productHref = `/product/${product.id}?variant=${variantIdx}`;
 
                 return (
                   <article key={product.id} className="group flex flex-col">
                     {/* Dark Studio Image Card */}
-                    <div
-                      onClick={() => onOpenProduct(product, variantIdx)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          onOpenProduct(product, variantIdx);
-                        }
-                      }}
-                      className="relative aspect-[1/1.02] w-full rounded-[12px] overflow-hidden bg-[#17171A] cursor-pointer transition-transform duration-200 group-hover:-translate-y-0.5"
-                    >
-                      <img
-                        src={activeVariant.image}
-                        alt={`${product.name} — ${activeVariant.name}`}
-                        referrerPolicy="no-referrer"
-                        className={`w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] ${
-                          activeVariant.filterClass ?? ''
-                        }`}
-                      />
+                    <div className="relative aspect-[1/1.02] w-full rounded-[12px] overflow-hidden bg-[#17171A] transition-transform duration-200 group-hover:-translate-y-0.5">
+                      <AppLink
+                        to={productHref}
+                        className="block w-full h-full"
+                        aria-label={`View ${product.name} — ${activeVariant.name}`}
+                      >
+                        <img
+                          src={activeVariant.image}
+                          alt={`${product.name} — ${activeVariant.name}`}
+                          referrerPolicy="no-referrer"
+                          className={`w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] ${
+                            activeVariant.filterClass ?? ''
+                          }`}
+                        />
+                      </AppLink>
 
                       {/* Subtle Quick Add CTA on hover */}
                       <button
@@ -113,18 +105,14 @@ export function CollectionSection({
 
                     {/* Product Info & Swatches Row */}
                     <div className="mt-3 flex items-start justify-between gap-2 px-0.5">
-                      <button
-                        type="button"
-                        onClick={() => onOpenProduct(product, variantIdx)}
-                        className="text-left group/title"
-                      >
+                      <AppLink to={productHref} className="text-left group/title">
                         <h3 className="text-[13.5px] font-bold text-[#111111] group-hover/title:text-[#DC1422] transition-colors leading-snug">
                           {product.name}
                         </h3>
                         <p className="text-[13px] font-medium text-[#555555] tabular-nums mt-0.5">
                           {formatINR(product.price)}
                         </p>
-                      </button>
+                      </AppLink>
 
                       {/* Color Swatch Dots */}
                       <div

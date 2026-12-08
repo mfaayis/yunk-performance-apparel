@@ -12,16 +12,7 @@ import { TechnologySection } from './components/TechnologySection';
 import { StorySection } from './components/StorySection';
 import { TestimonialsAndSocial } from './components/TestimonialsAndSocial';
 import { Footer } from './components/Footer';
-import {
-  CartDrawer,
-  CatalogModal,
-  FilmModal,
-  InfoModal,
-  InfoModalType,
-  ProductModal,
-  SocialLightbox,
-  TechnologyModal,
-} from './components/Overlays';
+import { CartDrawer, FilmModal, SocialLightbox } from './components/Overlays';
 import {
   CartItem,
   PRODUCTS,
@@ -29,6 +20,19 @@ import {
   SizeOption,
   SocialPost,
 } from './data/catalog';
+import { AppLink, useRouter } from './lib/router';
+import { ShopPage } from './pages/ShopPage';
+import { ProductPage } from './pages/ProductPage';
+import { TechnologyPage } from './pages/TechnologyPage';
+import { StoryPage } from './pages/StoryPage';
+import {
+  AccountPage,
+  ContactPage,
+  FaqsPage,
+  ShippingPage,
+  SizeGuidePage,
+  SustainabilityPage,
+} from './pages/InfoPages';
 
 const STORAGE_KEY = 'yunk_apparel_bag_v1';
 
@@ -48,6 +52,8 @@ const DEFAULT_CART: CartItem[] = [
 ];
 
 export default function App() {
+  const { pathname, search } = useRouter();
+
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -63,15 +69,7 @@ export default function App() {
 
   const [cartOpen, setCartOpen] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
-  const [techOpen, setTechOpen] = useState(false);
-  const [catalogOpen, setCatalogOpen] = useState(false);
-  const [catalogCategory, setCatalogCategory] = useState('All');
-  const [infoModal, setInfoModal] = useState<InfoModalType>(null);
   const [activeSocialPost, setActiveSocialPost] = useState<SocialPost | null>(null);
-  const [selectedProduct, setSelectedProduct] = useState<{
-    product: Product;
-    variantIndex: number;
-  } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -87,6 +85,36 @@ export default function App() {
     const t = setTimeout(() => setToast(null), 2600);
     return () => clearTimeout(t);
   }, [toast]);
+
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '/': 'YUNK® — Performance Apparel | Built Differently',
+      '/shop': 'Shop All — YUNK® Performance Apparel',
+      '/collections': 'Drop 01 Collection — YUNK® Performance Apparel',
+      '/technology': 'Stretch-Reveal Technology — YUNK®',
+      '/story': 'Our Story — YUNK® Performance Apparel',
+      '/sustainability': 'Sustainability — YUNK®',
+      '/contact': 'Contact — YUNK®',
+      '/faqs': 'FAQs — YUNK®',
+      '/shipping': 'Shipping & Returns — YUNK®',
+      '/returns': 'Shipping & Returns — YUNK®',
+      '/size-guide': 'Size Guide — YUNK®',
+      '/account': 'Member Account — YUNK®',
+    };
+    if (pathname.startsWith('/product/')) {
+      const id = pathname.replace('/product/', '');
+      const prod = PRODUCTS.find((p) => p.id === id);
+      document.title = prod
+        ? `${prod.name} (${prod.subtitle}) — YUNK®`
+        : 'Product — YUNK®';
+    } else if (pathname.startsWith('/shop/')) {
+      document.title = 'Shop — YUNK® Performance Apparel';
+    } else if (pathname.startsWith('/collections/')) {
+      document.title = 'Collections — YUNK® Performance Apparel';
+    } else {
+      document.title = titles[pathname] ?? 'YUNK® — Performance Apparel';
+    }
+  }, [pathname]);
 
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -141,71 +169,124 @@ export default function App() {
 
   const handleClearCart = () => setCart([]);
 
-  const handleOpenCategory = (category: string) => {
-    setCatalogCategory(category);
-    setCatalogOpen(true);
-  };
-
-  const handleShopCollectionScroll = () => {
-    const el = document.getElementById('collection');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const renderPage = () => {
+    if (pathname === '/') {
+      return (
+        <>
+          <HeroSection onWatchFilm={() => setFilmOpen(true)} />
+          <FeatureStrip />
+          <CollectionSection
+            products={PRODUCTS}
+            onQuickAdd={(product, variantIndex) => {
+              handleAddToCart(product, variantIndex, 'M');
+              setCartOpen(true);
+            }}
+          />
+          <TechnologySection />
+          <StorySection />
+          <TestimonialsAndSocial
+            onSelectSocialPost={(post) => setActiveSocialPost(post)}
+          />
+        </>
+      );
     }
+
+    if (pathname === '/shop' || pathname.startsWith('/shop/')) {
+      const slug = pathname === '/shop' ? undefined : pathname.slice('/shop/'.length);
+      return (
+        <ShopPage
+          products={PRODUCTS}
+          categorySlug={slug}
+          mode="shop"
+          onQuickAdd={(product, variantIndex) => {
+            handleAddToCart(product, variantIndex, 'M');
+            setCartOpen(true);
+          }}
+        />
+      );
+    }
+
+    if (pathname === '/collections' || pathname.startsWith('/collections/')) {
+      const slug =
+        pathname === '/collections' ? undefined : pathname.slice('/collections/'.length);
+      return (
+        <ShopPage
+          products={PRODUCTS}
+          categorySlug={slug}
+          mode="collections"
+          onQuickAdd={(product, variantIndex) => {
+            handleAddToCart(product, variantIndex, 'M');
+            setCartOpen(true);
+          }}
+        />
+      );
+    }
+
+    if (pathname.startsWith('/product/')) {
+      const productId = pathname.slice('/product/'.length);
+      return (
+        <ProductPage
+          productId={productId}
+          search={search}
+          products={PRODUCTS}
+          onAddToCart={(product, variantIndex, size) => {
+            handleAddToCart(product, variantIndex, size);
+            setCartOpen(true);
+          }}
+        />
+      );
+    }
+
+    if (pathname === '/technology') return <TechnologyPage />;
+    if (pathname === '/story') return <StoryPage />;
+    if (pathname === '/sustainability') return <SustainabilityPage />;
+    if (pathname === '/contact') return <ContactPage />;
+    if (pathname === '/faqs') return <FaqsPage />;
+    if (pathname === '/shipping' || pathname === '/returns') return <ShippingPage />;
+    if (pathname === '/size-guide') return <SizeGuidePage />;
+    if (pathname === '/account') return <AccountPage />;
+
+    return (
+      <div className="min-h-[70vh] bg-[#080808] text-white pt-[140px] pb-24 px-6 text-center">
+        <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#DC1422]">
+          404 · PAGE NOT FOUND
+        </p>
+        <h1 className="mt-3 text-3xl font-extrabold">Page Not Found</h1>
+        <p className="mt-3 text-sm text-white/65">
+          The page you&apos;re looking for doesn&apos;t exist.
+        </p>
+        <div className="mt-7 flex items-center justify-center gap-3">
+          <AppLink
+            to="/"
+            className="bg-white text-[#09090B] px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase hover:bg-neutral-200 transition-colors"
+          >
+            Back Home
+          </AppLink>
+          <AppLink
+            to="/shop"
+            className="border border-white/25 text-white px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase hover:border-white transition-colors"
+          >
+            Shop All
+          </AppLink>
+        </div>
+      </div>
+    );
   };
 
   return (
     <div className="min-h-screen bg-[#080808] text-white flex flex-col">
       <Navbar
+        currentPath={pathname}
         cartCount={totalCartCount}
         products={PRODUCTS}
         onOpenCart={() => setCartOpen(true)}
-        onOpenAccount={() => setInfoModal('account')}
-        onSelectCategory={handleOpenCategory}
-        onSelectProduct={(product) => setSelectedProduct({ product, variantIndex: 0 })}
       />
 
-      <main className="flex-1">
-        <HeroSection
-          onShopCollection={handleShopCollectionScroll}
-          onWatchFilm={() => setFilmOpen(true)}
-          onExploreTechnology={() => setTechOpen(true)}
-        />
+      <main className="flex-1">{renderPage()}</main>
 
-        <FeatureStrip />
+      <Footer />
 
-        <CollectionSection
-          products={PRODUCTS}
-          onOpenProduct={(product, variantIndex) =>
-            setSelectedProduct({ product, variantIndex })
-          }
-          onQuickAdd={(product, variantIndex) => {
-            handleAddToCart(product, variantIndex, 'M');
-            setCartOpen(true);
-          }}
-          onShopAll={() => handleOpenCategory('All')}
-        />
-
-        <TechnologySection onExploreTechnology={() => setTechOpen(true)} />
-
-        <StorySection onReadStory={() => setInfoModal('story')} />
-
-        <TestimonialsAndSocial
-          onSelectSocialPost={(post) => setActiveSocialPost(post)}
-        />
-      </main>
-
-      <Footer
-        onSelectCategory={handleOpenCategory}
-        onOpenModal={(modal) => {
-          if (modal === 'technology') {
-            setTechOpen(true);
-          } else {
-            setInfoModal(modal);
-          }
-        }}
-      />
-
-      {/* Interactive Overlays */}
+      {/* Global Interactive Overlays */}
       <CartDrawer
         open={cartOpen}
         items={cart}
@@ -215,37 +296,11 @@ export default function App() {
         onClearCart={handleClearCart}
       />
 
-      <ProductModal
-        product={selectedProduct?.product ?? null}
-        initialVariantIndex={selectedProduct?.variantIndex ?? 0}
-        onClose={() => setSelectedProduct(null)}
-        onAddToCart={(product, variantIndex, size) => {
-          handleAddToCart(product, variantIndex, size);
-          setCartOpen(true);
-        }}
-      />
-
-      <CatalogModal
-        open={catalogOpen}
-        initialCategory={catalogCategory}
-        products={PRODUCTS}
-        onClose={() => setCatalogOpen(false)}
-        onSelectProduct={(product) => setSelectedProduct({ product, variantIndex: 0 })}
-      />
-
       <FilmModal open={filmOpen} onClose={() => setFilmOpen(false)} />
-
-      <TechnologyModal open={techOpen} onClose={() => setTechOpen(false)} />
-
-      <InfoModal type={infoModal} onClose={() => setInfoModal(null)} />
 
       <SocialLightbox
         post={activeSocialPost}
         onClose={() => setActiveSocialPost(null)}
-        onShopProduct={(productId) => {
-          const found = PRODUCTS.find((p) => p.id === productId) ?? PRODUCTS[0];
-          setSelectedProduct({ product: found, variantIndex: 0 });
-        }}
       />
 
       {/* Subtle Add-to-Bag Toast */}

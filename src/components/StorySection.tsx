@@ -1,12 +1,9 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../data/catalog';
+import { AppLink } from '../lib/router';
 
-interface StorySectionProps {
-  onReadStory: () => void;
-}
-
-export function StorySection({ onReadStory }: StorySectionProps) {
+export function StorySection() {
   return (
     <section
       id="story"
@@ -48,14 +45,13 @@ export function StorySection({ onReadStory }: StorySectionProps) {
             YUNK is built on the idea of movement — in and beyond the gym. Functional, versatile and made for a life in motion.
           </p>
 
-          <button
-            type="button"
-            onClick={onReadStory}
+          <AppLink
+            to="/story"
             className="mt-7 self-start inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.12em] uppercase text-white hover:text-[#DC1422] transition-colors whitespace-nowrap"
           >
             <span>READ OUR STORY</span>
             <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-          </button>
+          </AppLink>
         </div>
       </div>
     </section>

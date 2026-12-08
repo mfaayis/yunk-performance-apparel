@@ -2,18 +2,13 @@ import React, { useState } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { ASSETS } from '../data/catalog';
 import { StretchDetailCrop } from './StretchDetailCrop';
+import { AppLink } from '../lib/router';
 
 interface HeroSectionProps {
-  onShopCollection: () => void;
   onWatchFilm: () => void;
-  onExploreTechnology: () => void;
 }
 
-export function HeroSection({
-  onShopCollection,
-  onWatchFilm,
-  onExploreTechnology,
-}: HeroSectionProps) {
+export function HeroSection({ onWatchFilm }: HeroSectionProps) {
   const [activeState, setActiveState] = useState<'relaxed' | 'stretched'>('stretched');
 
   return (
@@ -72,14 +67,13 @@ export function HeroSection({
 
           {/* Action Buttons */}
           <div className="mt-8 flex items-center gap-6 flex-wrap">
-            <button
-              type="button"
-              onClick={onShopCollection}
+            <AppLink
+              to="/collections"
               className="bg-white hover:bg-neutral-200 text-[#09090B] px-6 py-3.5 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center gap-2.5 transition-all duration-150 whitespace-nowrap shrink-0 shadow-lg"
             >
               <span>SHOP COLLECTION</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-            </button>
+            </AppLink>
 
             <button
               type="button"
@@ -94,12 +88,11 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Right Side: Stretch-Reveal Fabric Detail Stack from /assets/aistudio/image_47ef4e05.png */}
+        {/* Right Side: Stretch-Reveal Fabric Detail Stack */}
         <div className="hidden md:flex flex-col gap-3.5 w-[210px] lg:w-[232px] shrink-0">
           {/* Card 1: Top Macro Seam Reveal */}
-          <button
-            type="button"
-            onClick={onExploreTechnology}
+          <AppLink
+            to="/technology"
             aria-label="Inspect stretch-reveal crimson mesh seam"
             className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
           >
@@ -107,12 +100,11 @@ export function HeroSection({
               variant="seam"
               imgClassName="transition-transform duration-300 group-hover:scale-105"
             />
-          </button>
+          </AppLink>
 
           {/* Card 2: Middle Draped Crimson Channel */}
-          <button
-            type="button"
-            onClick={onExploreTechnology}
+          <AppLink
+            to="/technology"
             aria-label="Inspect draped stretch-reveal panel"
             className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
           >
@@ -120,15 +112,14 @@ export function HeroSection({
               variant="drape"
               imgClassName="transition-transform duration-300 group-hover:scale-105"
             />
-          </button>
+          </AppLink>
 
           {/* Cards 3 & 4: Relaxed (Subtle) & Stretched (Color Reveal) */}
           <div className="grid grid-cols-2 gap-3 pt-0.5">
-            <button
-              type="button"
+            <AppLink
+              to="/technology"
               onMouseEnter={() => setActiveState('relaxed')}
-              onClick={onExploreTechnology}
-              className="group text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
+              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
             >
               <div
                 className={`rounded-[8px] overflow-hidden border transition-all ${
@@ -147,13 +138,12 @@ export function HeroSection({
                 <br />
                 <span className="text-white/65">(Subtle)</span>
               </span>
-            </button>
+            </AppLink>
 
-            <button
-              type="button"
+            <AppLink
+              to="/technology"
               onMouseEnter={() => setActiveState('stretched')}
-              onClick={onExploreTechnology}
-              className="group text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
+              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
             >
               <div
                 className={`rounded-[8px] overflow-hidden border transition-all ${
@@ -172,7 +162,7 @@ export function HeroSection({
                 <br />
                 <span className="text-white/65">(Color Reveal)</span>
               </span>
-            </button>
+            </AppLink>
           </div>
         </div>
       </div>

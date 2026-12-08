@@ -2,12 +2,9 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../data/catalog';
 import { StretchDetailCrop } from './StretchDetailCrop';
+import { AppLink } from '../lib/router';
 
-interface TechnologySectionProps {
-  onExploreTechnology: () => void;
-}
-
-export function TechnologySection({ onExploreTechnology }: TechnologySectionProps) {
+export function TechnologySection() {
   const [previewState, setPreviewState] = useState<'relaxed' | 'stretched'>('stretched');
 
   return (
@@ -54,25 +51,23 @@ export function TechnologySection({ onExploreTechnology }: TechnologySectionProp
             A fusion of advanced fabric, functional construction and an athletic fit that moves with you.
           </p>
 
-          <button
-            type="button"
-            onClick={onExploreTechnology}
+          <AppLink
+            to="/technology"
             className="mt-7 self-start inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.12em] uppercase text-white hover:text-[#DC1422] transition-colors whitespace-nowrap"
           >
             <span>EXPLORE TECHNOLOGY</span>
             <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-          </button>
+          </AppLink>
         </div>
 
         {/* Right Relaxed -> Stretched Visual Comparison */}
         <div className="lg:col-span-4 flex flex-col justify-center items-center px-6 sm:px-10 lg:px-12 py-12 lg:py-16 border-t lg:border-t-0 lg:border-l border-white/10">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3.5 w-full max-w-[360px]">
             {/* RELAXED card */}
-            <button
-              type="button"
+            <AppLink
+              to="/technology"
               onMouseEnter={() => setPreviewState('relaxed')}
-              onClick={onExploreTechnology}
-              className="group text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
+              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
             >
               <div
                 className={`rounded-[10px] overflow-hidden border transition-all duration-200 bg-[#080808] ${
@@ -90,7 +85,7 @@ export function TechnologySection({ onExploreTechnology }: TechnologySectionProp
                 RELAXED
               </span>
               <span className="block text-[10.5px] text-white/55">(Subtle)</span>
-            </button>
+            </AppLink>
 
             {/* Arrow between states */}
             <div className="pb-8 text-white/65" aria-hidden="true">
@@ -98,11 +93,10 @@ export function TechnologySection({ onExploreTechnology }: TechnologySectionProp
             </div>
 
             {/* STRETCHED card */}
-            <button
-              type="button"
+            <AppLink
+              to="/technology"
               onMouseEnter={() => setPreviewState('stretched')}
-              onClick={onExploreTechnology}
-              className="group text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
+              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
             >
               <div
                 className={`rounded-[10px] overflow-hidden border transition-all duration-200 bg-[#080808] ${
@@ -120,7 +114,7 @@ export function TechnologySection({ onExploreTechnology }: TechnologySectionProp
                 STRETCHED
               </span>
               <span className="block text-[10.5px] text-white/55">(Color Reveal)</span>
-            </button>
+            </AppLink>
           </div>
 
           <p className="mt-6 text-center text-[12px] leading-[1.6] text-white/55">
