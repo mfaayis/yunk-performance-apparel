@@ -12,6 +12,7 @@ import { TechnologySection } from './components/TechnologySection';
 import { StorySection } from './components/StorySection';
 import { TestimonialsAndSocial } from './components/TestimonialsAndSocial';
 import { Footer } from './components/Footer';
+import { CursorAura } from './components/CursorAura';
 import { CartDrawer, FilmModal, SocialLightbox } from './components/Overlays';
 import {
   CartItem,
@@ -275,6 +276,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#080808] text-white flex flex-col">
+      <CursorAura />
       <Navbar
         currentPath={pathname}
         cartCount={totalCartCount}
