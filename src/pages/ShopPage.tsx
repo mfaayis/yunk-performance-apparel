@@ -44,43 +44,43 @@ export function ShopPage({
   const basePath = mode === 'collections' ? '/collections' : '/shop';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F2EE] text-[#111111]">
+    <div className="min-h-screen flex flex-col text-white">
       {/* Dark Editorial Page Header */}
-      <section className="bg-[#080808] text-white pt-[112px] pb-14 border-b border-white/10">
+      <section className="pt-[112px] pb-14 border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <AppLink
               to="/"
-              className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/65 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-white/65 hover:text-[#FF003D] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Home</span>
             </AppLink>
-            <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-white/50 tabular-nums">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-white/50 tabular-nums">
               {filtered.length} {filtered.length === 1 ? 'Piece' : 'Pieces'}
             </span>
           </div>
 
           <div className="mt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
-                <span className="text-[#DC1422] mr-2">/</span>
-                {mode === 'collections' ? 'DROP 01 COLLECTION' : 'YUNK® STORE'}
+              <p className="font-mono text-[10px] font-bold tracking-[0.42em] uppercase text-[#FF003D] flex items-center gap-2.5">
+                <span className="w-5 h-px bg-[#FF003D] inline-block" aria-hidden="true" />
+                <span>{mode === 'collections' ? 'DROP 01 COLLECTION' : 'YUNK® STORE'}</span>
               </p>
-              <h1 className="mt-3 text-[36px] sm:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.04]">
+              <h1 className="mt-3 font-display text-[48px] sm:text-[64px] uppercase leading-[0.94]">
                 {mode === 'collections' ? (
                   <>
-                    Built Differently{' '}
-                    <span className="font-editorial-italic font-normal text-[#DC1422]">
-                      Drop 01
+                    BUILT DIFFERENTLY{' '}
+                    <span className="text-[#FF003D] text-glow-red">
+                      DROP 01
                     </span>
                   </>
                 ) : activeCategory === 'All' ? (
-                  'Performance Essentials'
+                  'PERFORMANCE ESSENTIALS'
                 ) : activeCategory === 'New' ? (
-                  'New Arrivals'
+                  'NEW ARRIVALS'
                 ) : (
-                  activeCategory
+                  activeCategory.toUpperCase()
                 )}
               </h1>
               <p className="mt-3 text-sm text-white/65 max-w-xl leading-relaxed">
@@ -135,7 +135,7 @@ export function ShopPage({
 
               return (
                 <article key={product.id} className="group flex flex-col">
-                  <div className="relative aspect-[1/1.04] w-full rounded-[12px] overflow-hidden bg-[#17171A] transition-transform duration-200 group-hover:-translate-y-0.5">
+                  <div className="relative aspect-[1/1.04] w-full rounded-[12px] overflow-hidden bg-[#111114] border border-white/10 group-hover:border-[#FF003D]/50 transition-all duration-200 group-hover:-translate-y-0.5">
                     <AppLink
                       to={productHref}
                       className="block w-full h-full"
@@ -152,7 +152,7 @@ export function ShopPage({
                     </AppLink>
 
                     {product.isNew && (
-                      <span className="absolute top-3 left-3 bg-[#DC1422] text-white px-2.5 py-1 rounded text-[10px] font-bold tracking-[0.12em] uppercase pointer-events-none">
+                      <span className="absolute top-3 left-3 bg-[#FF003D] text-white px-2.5 py-1 rounded font-mono text-[10px] font-bold tracking-[0.12em] uppercase pointer-events-none">
                         New
                       </span>
                     )}
@@ -160,7 +160,7 @@ export function ShopPage({
                     <button
                       type="button"
                       onClick={() => onQuickAdd(product, variantIdx)}
-                      className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0B0B0B] px-3.5 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
+                      className="absolute bottom-3 right-3 bg-white hover:bg-[#FF003D] text-black hover:text-white px-3.5 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
                     >
                       <Plus className="w-3 h-3" strokeWidth={2.5} />
                       <span>Quick Add</span>
@@ -169,11 +169,11 @@ export function ShopPage({
 
                   <div className="mt-3.5 flex items-start justify-between gap-3 px-0.5">
                     <AppLink to={productHref} className="text-left group/title min-w-0">
-                      <h2 className="text-[14px] font-bold text-[#111111] group-hover/title:text-[#DC1422] transition-colors leading-snug">
+                      <h2 className="text-[15px] font-bold text-white group-hover/title:text-[#FF003D] transition-colors leading-snug">
                         {product.name}
                       </h2>
-                      <p className="text-xs text-[#555555] mt-0.5">{product.subtitle}</p>
-                      <p className="text-[13.5px] font-semibold text-[#111111] tabular-nums mt-1">
+                      <p className="text-xs text-white/55 mt-0.5">{product.subtitle}</p>
+                      <p className="text-[13.5px] font-mono font-semibold text-white tabular-nums mt-1">
                         {formatINR(product.price)}
                       </p>
                     </AppLink>
@@ -201,7 +201,7 @@ export function ShopPage({
                             title={variant.name}
                             className={`w-[14px] h-[14px] rounded-full transition-transform ${
                               isSelected
-                                ? 'ring-[1.5px] ring-offset-[2px] ring-offset-[#F4F2EE] ring-[#111111] scale-105'
+                                ? 'ring-[1.5px] ring-offset-[2px] ring-offset-black ring-white scale-105'
                                 : 'hover:scale-110'
                             }`}
                             style={{ backgroundColor: variant.hex }}

@@ -1,20 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
-  --color-obsidian: #080808;
-  --color-carbon: #0f0f10;
+  --font-display: "Anton", "Bebas Neue", sans-serif;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #000000;
+  --color-carbon: #0c0c0e;
   --color-chalk: #f4f2ee;
-  --color-crimson: #dc1422;
-  --color-crimson-bright: #e61c2a;
+  --color-crimson: #ff003d;
+  --color-crimson-bright: #ff295c;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #080808;
+    background-color: #000000;
     color: #ffffff;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   button,
@@ -25,9 +33,17 @@
 }
 
 .font-editorial-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-optical-sizing: auto;
+  font-family: var(--font-display);
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+.text-glow-red {
+  text-shadow: 0 0 35px rgba(255, 0, 61, 0.55), 0 0 70px rgba(255, 0, 61, 0.28);
+}
+
+.neon-glow-red {
+  box-shadow: 0 0 24px rgba(255, 0, 61, 0.35), 0 0 60px rgba(255, 0, 61, 0.14);
 }
 
 .tabular-nums {
@@ -36,21 +52,21 @@
 
 /* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
+  background: rgba(255, 0, 61, 0.35);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #ff003d;
 }
 
 @media (prefers-reduced-motion: reduce) {

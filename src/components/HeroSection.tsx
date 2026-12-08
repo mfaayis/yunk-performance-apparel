@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Play } from 'lucide-react';
-import { ASSETS } from '../data/catalog';
-import { StretchDetailCrop } from './StretchDetailCrop';
+import { ArrowRight, Play, ShoppingBag, Zap } from 'lucide-react';
 import { AppLink } from '../lib/router';
 
 interface HeroSectionProps {
@@ -9,161 +7,115 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onWatchFilm }: HeroSectionProps) {
-  const [activeState, setActiveState] = useState<'relaxed' | 'stretched'>('stretched');
+  const [hoveredLine, setHoveredLine] = useState(false);
 
   return (
     <section
       id="top"
-      className="relative w-full min-h-[660px] lg:h-[760px] max-h-[840px] bg-[#060606] overflow-hidden flex items-center"
+      className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-28 pb-16 overflow-hidden"
     >
-      {/* Background Campaign Photography */}
-      <div className="absolute inset-0">
-        <img
-          src={ASSETS.heroAthlete}
-          alt="YUNK Performance Apparel athlete in matte black and crimson tee"
-          referrerPolicy="no-referrer"
-          style={{ objectPosition: '50% 8%' }}
-          className="w-full h-full object-cover lg:translate-x-[2%] scale-[1.04]"
-        />
-
-        {/* Directional dark editorial scrim preserving vivid crimson ribbon sweep and athlete clarity */}
+      {/* Subtle hero radial atmospheric accent */}
+      <div className="absolute inset-0 pointer-events-none">
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(6,6,6,0.78) 0%, rgba(6,6,6,0.34) 30%, rgba(6,6,6,0.04) 54%, rgba(6,6,6,0.52) 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
-          style={{
-            background: 'linear-gradient(to top, #080808 0%, transparent 100%)',
+              'radial-gradient(ellipse 75% 45% at 50% 58%, rgba(255,0,61,0.11) 0%, transparent 70%)',
           }}
         />
       </div>
 
-      {/* Main Content Container */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-14 pt-20 pb-14 flex items-center justify-between gap-8">
-        {/* Left Editorial Lockup */}
-        <div className="max-w-[540px]">
-          <p className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.36em] uppercase text-white/85 mb-3.5">
-            PERFORMANCE APPAREL
-          </p>
-
-          <h1 className="select-none" aria-label="Built Differently">
-            <span className="block font-editorial-italic font-bold text-white text-[58px] sm:text-[78px] lg:text-[94px] leading-[0.86] tracking-[-0.02em]">
-              BUILT
-            </span>
-            <span className="block font-editorial-italic font-normal text-[#DC1422] text-[48px] sm:text-[64px] lg:text-[76px] leading-[0.96] tracking-[-0.015em] mt-1">
-              DIFFERENTLY
-            </span>
-          </h1>
-
-          <div className="w-6 h-[1.5px] bg-white/75 my-6" aria-hidden="true" />
-
-          <p className="text-[14px] sm:text-[15px] leading-[1.6] text-white/85 max-w-[330px] font-normal">
-            Athletic clothing engineered for movement, strength and everyday performance.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="mt-8 flex items-center gap-6 flex-wrap">
-            <AppLink
-              to="/collections"
-              className="bg-white hover:bg-neutral-200 text-[#09090B] px-6 py-3.5 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center gap-2.5 transition-all duration-150 whitespace-nowrap shrink-0 shadow-lg"
-            >
-              <span>SHOP COLLECTION</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-            </AppLink>
-
-            <button
-              type="button"
-              onClick={onWatchFilm}
-              className="group inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.13em] uppercase text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              <span className="w-9 h-9 rounded-full border border-white/65 group-hover:border-white group-hover:bg-white/10 flex items-center justify-center transition-all">
-                <Play className="w-3 h-3 fill-white text-white ml-0.5" />
-              </span>
-              <span>WATCH FILM</span>
-            </button>
-          </div>
+      <div className="relative z-10 flex flex-col items-center max-w-5xl mx-auto">
+        {/* Eyebrow Pill Badge */}
+        <div className="mb-8 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#FF003D]/35 bg-[#FF003D]/5 text-[#FF003D] font-mono text-[10px] uppercase tracking-[0.38em]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF003D] animate-pulse inline-block" />
+          <span>ONLY THE STRETCH REVEALS · NOT ORDINARY GEAR</span>
         </div>
 
-        {/* Right Side: Stretch-Reveal Fabric Detail Stack */}
-        <div className="hidden md:flex flex-col gap-3.5 w-[210px] lg:w-[232px] shrink-0">
-          {/* Card 1: Top Macro Seam Reveal */}
-          <AppLink
-            to="/technology"
-            aria-label="Inspect stretch-reveal crimson mesh seam"
-            className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
+        {/* Massive Stacked Display Typography */}
+        <h1
+          aria-label="Engineered For Motion. Built Differently."
+          className="select-none flex flex-col items-center"
+          onMouseEnter={() => setHoveredLine(true)}
+          onMouseLeave={() => setHoveredLine(false)}
+        >
+          <span className="block font-display text-[13.5vw] sm:text-[10.5vw] lg:text-[8.4vw] leading-[0.88] tracking-tight text-white uppercase">
+            ENGINEERED
+          </span>
+          <span className="block font-display text-[13.5vw] sm:text-[10.5vw] lg:text-[8.4vw] leading-[0.88] tracking-tight text-white uppercase">
+            FOR MOTION.
+          </span>
+          <span
+            className={`block font-display text-[13.5vw] sm:text-[10.5vw] lg:text-[8.4vw] leading-[0.9] tracking-tight text-[#FF003D] uppercase text-glow-red transition-transform duration-300 ${
+              hoveredLine ? 'scale-[1.015]' : ''
+            }`}
           >
-            <StretchDetailCrop
-              variant="seam"
-              imgClassName="transition-transform duration-300 group-hover:scale-105"
-            />
+            BUILT DIFFERENTLY.
+          </span>
+        </h1>
+
+        {/* Editorial Copy */}
+        <p className="max-w-xl text-white/65 text-sm sm:text-base leading-relaxed mt-8 mb-10 font-medium">
+          Twin-layer 175 GSM performance apparel with stretch-reveal crimson micro-mesh. Matte obsidian at rest — precision-engineered to flex, vent heat, and reveal colour under load.{' '}
+          <span className="text-[#FF003D] uppercase tracking-widest text-xs ml-1 font-bold font-mono">
+            DROP 01 COLLECTION
+          </span>
+        </p>
+
+        {/* Action Pill CTAs */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+          <AppLink
+            to="/product/perf-tee-crimson"
+            className="bg-[#FF003D] hover:bg-[#ff1c52] text-white px-8 py-4 rounded-full font-sans font-bold text-xs sm:text-sm inline-flex items-center gap-3 transition-all uppercase tracking-wider neon-glow-red hover:scale-[1.03] whitespace-nowrap"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>SHOP NOW — ₹1,499</span>
           </AppLink>
 
-          {/* Card 2: Middle Draped Crimson Channel */}
           <AppLink
-            to="/technology"
-            aria-label="Inspect draped stretch-reveal panel"
-            className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
+            to="/collections"
+            className="bg-white text-black px-8 py-4 rounded-full font-sans font-bold text-xs sm:text-sm inline-flex items-center gap-3 hover:bg-[#FF003D] hover:text-white transition-all uppercase tracking-wider hover:scale-[1.03] whitespace-nowrap"
           >
-            <StretchDetailCrop
-              variant="drape"
-              imgClassName="transition-transform duration-300 group-hover:scale-105"
-            />
+            <span>SHOP COLLECTION</span>
+            <ArrowRight className="w-4 h-4" />
           </AppLink>
 
-          {/* Cards 3 & 4: Relaxed (Subtle) & Stretched (Color Reveal) */}
-          <div className="grid grid-cols-2 gap-3 pt-0.5">
-            <AppLink
-              to="/technology"
-              onMouseEnter={() => setActiveState('relaxed')}
-              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
-            >
-              <div
-                className={`rounded-[8px] overflow-hidden border transition-all ${
-                  activeState === 'relaxed'
-                    ? 'border-white/85'
-                    : 'border-white/30 hover:border-white/65'
-                }`}
-              >
-                <StretchDetailCrop
-                  variant="relaxed"
-                  imgClassName="transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <span className="block mt-2 text-[11px] leading-[1.3] font-medium text-white/90">
-                Relaxed
-                <br />
-                <span className="text-white/65">(Subtle)</span>
-              </span>
-            </AppLink>
+          <AppLink
+            to="/technology"
+            className="border border-white/20 text-white px-8 py-4 rounded-full font-sans font-bold text-xs sm:text-sm inline-flex items-center gap-3 hover:border-[#FF003D] hover:text-[#FF003D] transition-all uppercase tracking-wider hover:scale-[1.03] whitespace-nowrap"
+          >
+            <span>HOW IT WORKS</span>
+            <Zap className="w-4 h-4" />
+          </AppLink>
+        </div>
 
-            <AppLink
-              to="/technology"
-              onMouseEnter={() => setActiveState('stretched')}
-              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
-            >
-              <div
-                className={`rounded-[8px] overflow-hidden border transition-all ${
-                  activeState === 'stretched'
-                    ? 'border-white/85 shadow-[0_0_18px_rgba(220,20,34,0.28)]'
-                    : 'border-white/30 hover:border-white/65'
-                }`}
-              >
-                <StretchDetailCrop
-                  variant="stretched"
-                  imgClassName="transition-transform duration-300 group-hover:scale-105"
-                />
+        {/* Secondary Campaign Film Trigger */}
+        <button
+          type="button"
+          onClick={onWatchFilm}
+          className="mb-14 inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.25em] text-white/55 hover:text-[#FF003D] transition-colors"
+        >
+          <Play className="w-3 h-3 fill-current" />
+          <span>WATCH CAMPAIGN FILM (00:45)</span>
+        </button>
+
+        {/* 4-Column Stats Row */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 pt-10 border-t border-white/10 w-full max-w-4xl">
+          {[
+            { value: '500+', label: 'ATHLETES TESTED' },
+            { value: '4.9★', label: 'AVG. RATING' },
+            { value: '175 GSM', label: 'STRETCH-REVEAL' },
+            { value: '48HR', label: 'EXPRESS DISPATCH' },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div className="text-3xl md:text-4xl font-display text-white">
+                {stat.value}
               </div>
-              <span className="block mt-2 text-[11px] leading-[1.3] font-medium text-white/90">
-                Stretched
-                <br />
-                <span className="text-white/65">(Color Reveal)</span>
-              </span>
-            </AppLink>
-          </div>
+              <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-white/40 mt-1.5">
+                {stat.label}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

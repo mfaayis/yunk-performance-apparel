@@ -9,7 +9,7 @@ export function TechnologyPage() {
   const [previewState, setPreviewState] = useState<'relaxed' | 'stretched'>('stretched');
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
+    <div className="min-h-screen text-white pt-[112px] pb-20">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
         <AppLink
           to="/"
