@@ -65,7 +65,7 @@ export interface SocialPost {
 }
 
 export const ASSETS = {
-  heroAthlete: '/src/assets/images/hero_yunk_athlete_v2_1796730502648.jpg',
+  heroAthlete: '/src/assets/images/hero_yunk_athlete_hd.jpg',
   heroStretchSeries: '/assets/aistudio/image_d0404c70.png',
   teeCrimson: '/src/assets/images/product_tee_crimson_1796723991772.jpg',
   teeCobalt: '/src/assets/images/product_tee_cobalt_1796723993297.jpg',

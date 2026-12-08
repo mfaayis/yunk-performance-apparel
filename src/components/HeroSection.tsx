@@ -22,8 +22,8 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
           src={ASSETS.heroAthlete}
           alt="YUNK Performance Apparel athlete in matte black and crimson tee"
           referrerPolicy="no-referrer"
-          style={{ objectPosition: '50% 8%' }}
-          className="w-full h-full object-cover lg:translate-x-[2%] scale-[1.04]"
+          style={{ objectPosition: '58% 10%' }}
+          className="w-full h-full object-cover lg:-translate-x-[5%]"
         />
 
         {/* Directional dark editorial scrim preserving vivid crimson ribbon sweep and athlete clarity */}
