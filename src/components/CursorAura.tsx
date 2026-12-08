@@ -1,19 +1,25 @@
 import React, { useEffect, useRef } from 'react';
 
-interface Particle {
+interface FieldParticle {
+  homeX: number;
+  homeY: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
   angle: number;
-  baseRadius: number;
-  radiusOffset: number;
-  speed: number;
-  length: number;
-  thickness: number;
-  alpha: number;
-  color: string;
+  baseLength: number;
+  baseThickness: number;
+  ringBias: number;
   phase: number;
-  wobbleAmp: number;
+  baseAlpha: number;
+  hueWeight: number; // 0..1 determines crimson vs neutral accent
 }
 
-const PALETTE = ['#DC1422', '#E61C2A', '#FF3B47', '#A1A1AA', '#71717A'];
+function lerpAngle(current: number, target: number, t: number): number {
+  const diff = Math.atan2(Math.sin(target - current), Math.cos(target - current));
+  return current + diff * t;
+}
 
 export function CursorAura() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -31,6 +37,38 @@ export function CursorAura() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let particles: FieldParticle[] = [];
+
+    const buildField = () => {
+      // Stratified jittered grid so particles feel organically distributed with zero clumping
+      const spacing = width < 768 ? 96 : 84;
+      const cols = Math.ceil(width / spacing) + 1;
+      const rows = Math.ceil(height / spacing) + 1;
+      const next: FieldParticle[] = [];
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const homeX = (c + 0.15 + Math.random() * 0.7) * spacing;
+          const homeY = (r + 0.15 + Math.random() * 0.7) * spacing;
+          next.push({
+            homeX,
+            homeY,
+            x: homeX,
+            y: homeY,
+            vx: 0,
+            vy: 0,
+            angle: Math.random() * Math.PI * 2,
+            baseLength: 4 + Math.random() * 4.5,
+            baseThickness: 1.5 + Math.random() * 0.9,
+            ringBias: (Math.random() - 0.5) * 34,
+            phase: Math.random() * Math.PI * 2,
+            baseAlpha: 0.14 + Math.random() * 0.16,
+            hueWeight: Math.random(),
+          });
+        }
+      }
+      particles = next;
+    };
 
     const resize = () => {
       width = window.innerWidth;
@@ -41,135 +79,182 @@ export function CursorAura() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildField();
     };
 
     resize();
     window.addEventListener('resize', resize);
 
-    const count = 84;
-    const particles: Particle[] = Array.from({ length: count }, (_, i) => {
-      const ringProgress = i / count;
-      const baseRadius = 26 + Math.pow(Math.random(), 0.75) * 110;
-      return {
-        angle: ringProgress * Math.PI * 2 + (Math.random() - 0.5) * 0.35,
-        baseRadius,
-        radiusOffset: 0,
-        speed: (0.004 + Math.random() * 0.008) * (i % 2 === 0 ? 1 : -0.65),
-        length: 3.5 + Math.random() * 6.5,
-        thickness: 1.3 + Math.random() * 1.1,
-        alpha: 0.24 + Math.random() * 0.58,
-        color: PALETTE[i % PALETTE.length],
-        phase: Math.random() * Math.PI * 2,
-        wobbleAmp: 4 + Math.random() * 10,
-      };
-    });
-
-    const target = { x: width / 2, y: height / 2 };
-    const smooth = { x: width / 2, y: height / 2 };
-    const prevSmooth = { x: width / 2, y: height / 2 };
-    let visibility = 0;
-    let targetVisibility = 0;
+    const target = { x: width * 0.5, y: height * 0.5 };
+    const magnet = { x: width * 0.5, y: height * 0.5 };
+    let magnetActive = false;
+    let magnetStrength = 0;
+    let clickPulse = 0;
     let hoveringInteractive = false;
-    let hoverScale = 1;
-    let rafId = 0;
+    let isLightSurface = false;
     let time = 0;
+    let rafId = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      if (targetVisibility === 0) {
-        smooth.x = e.clientX;
-        smooth.y = e.clientY;
-        prevSmooth.x = e.clientX;
-        prevSmooth.y = e.clientY;
+      if (!magnetActive) {
+        magnet.x = e.clientX;
+        magnet.y = e.clientY;
       }
       target.x = e.clientX;
       target.y = e.clientY;
-      targetVisibility = 1;
+      magnetActive = true;
 
       const el = e.target as HTMLElement | null;
       hoveringInteractive = Boolean(
         el?.closest('a, button, [role="button"], input, textarea, select')
       );
+      isLightSurface = Boolean(el?.closest('[class*="bg-[#F4F2EE]"]'));
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      clickPulse = 1;
     };
 
     const onMouseLeave = () => {
-      targetVisibility = 0;
+      magnetActive = false;
+      hoveringInteractive = false;
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
 
-    const draw = () => {
+    const drawCapsule = (
+      x: number,
+      y: number,
+      angle: number,
+      length: number,
+      thickness: number,
+      color: string,
+      alpha: number
+    ) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      const r = thickness * 0.5;
+      ctx.beginPath();
+      ctx.roundRect(-length * 0.5, -r, length, thickness, r);
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const animate = () => {
       time += 0.016;
       ctx.clearRect(0, 0, width, height);
 
-      visibility += (targetVisibility - visibility) * 0.1;
-      smooth.x += (target.x - smooth.x) * 0.14;
-      smooth.y += (target.y - smooth.y) * 0.14;
+      magnet.x += (target.x - magnet.x) * 0.13;
+      magnet.y += (target.y - magnet.y) * 0.13;
 
-      const vx = smooth.x - prevSmooth.x;
-      const vy = smooth.y - prevSmooth.y;
-      const speed = Math.min(Math.hypot(vx, vy), 40);
-      prevSmooth.x = smooth.x;
-      prevSmooth.y = smooth.y;
+      magnetStrength += ((magnetActive ? 1 : 0) - magnetStrength) * 0.08;
+      clickPulse *= 0.88;
 
-      const desiredScale = hoveringInteractive ? 0.72 : 1 + speed * 0.012;
-      hoverScale += (desiredScale - hoverScale) * 0.12;
+      const magnetRadius = 230;
+      const baseRingRadius = (hoveringInteractive ? 68 : 96) + clickPulse * 46;
 
-      if (visibility > 0.01) {
-        const motionAngle = speed > 0.4 ? Math.atan2(vy, vx) : 0;
-        const velocityInfluence = Math.min(speed / 24, 1);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
 
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.angle += p.speed * (1 + velocityInfluence * 1.4);
+        // Gentle organic ambient float around each particle's home anchor
+        const ambientX = p.homeX + Math.sin(time * 0.85 + p.phase) * 9;
+        const ambientY = p.homeY + Math.cos(time * 0.72 + p.phase * 1.3) * 9;
 
-          const breathe = Math.sin(time * 1.8 + p.phase) * p.wobbleAmp;
-          const r = (p.baseRadius + breathe) * hoverScale;
+        const dxHomeToMagnet = ambientX - magnet.x;
+        const dyHomeToMagnet = ambientY - magnet.y;
+        const distFromMagnet = Math.hypot(dxHomeToMagnet, dyHomeToMagnet);
 
-          const lagX = -vx * (p.baseRadius / 95) * 1.4;
-          const lagY = -vy * (p.baseRadius / 95) * 1.4;
+        let destX = ambientX;
+        let destY = ambientY;
+        let targetAngle = Math.sin(time * 0.6 + p.phase) * 0.45 + p.phase * 0.25;
+        let ringInfluence = 0;
 
-          const px = smooth.x + Math.cos(p.angle) * r + lagX;
-          const py = smooth.y + Math.sin(p.angle) * r + lagY;
+        if (magnetStrength > 0.01 && distFromMagnet < magnetRadius) {
+          // Smooth falloff inside the magnetic capture zone
+          const proximity = 1 - distFromMagnet / magnetRadius;
+          ringInfluence = Math.pow(proximity, 0.75) * magnetStrength;
 
-          // Orient capsule tangentially around cursor, blending smoothly toward velocity vector when moving fast
-          const tangent = p.angle + Math.PI / 2;
-          const angleDiff = Math.atan2(
-            Math.sin(motionAngle - tangent),
-            Math.cos(motionAngle - tangent)
-          );
-          const drawAngle =
-            velocityInfluence > 0.25
-              ? tangent + angleDiff * (velocityInfluence * 0.55)
-              : tangent;
+          const radialAngle = Math.atan2(dyHomeToMagnet, dxHomeToMagnet);
 
-          const dashLen = p.length * (1 + velocityInfluence * 0.55);
+          // Organic Antigravity wave modulation along the orbital ring
+          const wave =
+            Math.sin(radialAngle * 4 + time * 1.55) * 13 +
+            Math.cos(radialAngle * 3 - time * 1.15) * 8;
+          const swirlOffset = Math.sin(time * 0.9 + p.phase) * 0.12;
+          const orbitalAngle = radialAngle + swirlOffset;
+          const targetR = baseRingRadius + p.ringBias * 0.55 + wave;
 
-          ctx.save();
-          ctx.translate(px, py);
-          ctx.rotate(drawAngle);
-          ctx.globalAlpha = p.alpha * visibility;
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = p.thickness;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(-dashLen * 0.5, 0);
-          ctx.lineTo(dashLen * 0.5, 0);
-          ctx.stroke();
-          ctx.restore();
+          const ringX = magnet.x + Math.cos(orbitalAngle) * targetR;
+          const ringY = magnet.y + Math.sin(orbitalAngle) * targetR;
+
+          destX = ambientX + (ringX - ambientX) * ringInfluence;
+          destY = ambientY + (ringY - ambientY) * ringInfluence;
+
+          // Capsules snap radially to point toward/from the cursor like iron filings
+          targetAngle = radialAngle;
         }
+
+        // Damped spring integration
+        const spring = 0.068;
+        const damping = 0.82;
+        p.vx = (p.vx + (destX - p.x) * spring) * damping;
+        p.vy = (p.vy + (destY - p.y) * spring) * damping;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.angle = lerpAngle(p.angle, targetAngle, 0.14 + ringInfluence * 0.18);
+
+        // Conic color band around the cursor + adaptive contrast for light/dark sections
+        const angleAroundCursor = Math.atan2(p.y - magnet.y, p.x - magnet.x);
+        const conicBand = (Math.sin(angleAroundCursor * 2 - time * 1.2) + 1) * 0.5;
+
+        let color: string;
+        if (ringInfluence > 0.22) {
+          if (conicBand > 0.55 || p.hueWeight > 0.62) {
+            color = p.hueWeight > 0.8 ? '#FF3B47' : '#DC1422';
+          } else if (conicBand > 0.25) {
+            color = '#E61C2A';
+          } else {
+            color = isLightSurface ? '#27272A' : '#E4E4E7';
+          }
+        } else {
+          color =
+            p.hueWeight > 0.72
+              ? '#DC1422'
+              : isLightSurface
+                ? '#52525B'
+                : '#71717A';
+        }
+
+        const velocity = Math.hypot(p.vx, p.vy);
+        const capsuleLen =
+          p.baseLength * (1 + ringInfluence * 0.65) + Math.min(velocity * 0.45, 7);
+        const capsuleThick = p.baseThickness * (1 + ringInfluence * 0.25);
+        const alpha = Math.min(
+          0.9,
+          p.baseAlpha + ringInfluence * (hoveringInteractive ? 0.48 : 0.66)
+        );
+
+        drawCapsule(p.x, p.y, p.angle, capsuleLen, capsuleThick, color, alpha);
       }
 
-      rafId = window.requestAnimationFrame(draw);
+      rafId = window.requestAnimationFrame(animate);
     };
 
-    rafId = window.requestAnimationFrame(draw);
+    rafId = window.requestAnimationFrame(animate);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('mouseleave', onMouseLeave);
     };
   }, []);
