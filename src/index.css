@@ -12,12 +12,14 @@
 }
 
 @layer base {
-  html,
-  body {
+  html {
     font-family: var(--font-sans);
     background-color: #080808;
     color: #ffffff;
-    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1,
@@ -50,6 +52,15 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom subtle dark scrollbar */

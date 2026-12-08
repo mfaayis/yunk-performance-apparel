@@ -154,7 +154,7 @@ export function CollectionSection({
           </div>
 
           {/* Mobile Horizontal Snap Carousel (shows all products) */}
-          <div className="sm:hidden w-full -mx-5 px-5 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2">
+          <div className="sm:hidden w-full -mx-5 px-5 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar">
             {products.map((product) => renderCard(product, true))}
           </div>
 
