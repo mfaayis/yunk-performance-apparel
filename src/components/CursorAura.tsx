@@ -58,15 +58,15 @@ export function CursorAura() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black"
+      className="fixed inset-0 z-[35] overflow-hidden pointer-events-none"
     >
       {/* Primary smooth cursor spotlight */}
       <div
         ref={glowRef}
         className="absolute top-0 left-0 transition-opacity duration-700"
         style={{
-          width: 720,
-          height: 720,
+          width: 680,
+          height: 680,
           opacity: visible ? 1 : 0,
           willChange: 'transform',
         }}
@@ -75,7 +75,7 @@ export function CursorAura() {
           className="w-full h-full rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(255,0,61,0.22) 0%, rgba(255,70,20,0.08) 45%, transparent 70%)',
+              'radial-gradient(circle, rgba(255,0,61,0.16) 0%, rgba(255,70,20,0.06) 45%, transparent 70%)',
             filter: 'blur(32px)',
           }}
         />
@@ -86,9 +86,9 @@ export function CursorAura() {
         ref={ambientRef}
         className="absolute top-0 left-0 transition-opacity duration-1000"
         style={{
-          width: 1400,
-          height: 1400,
-          opacity: visible ? 0.8 : 0,
+          width: 1300,
+          height: 1300,
+          opacity: visible ? 0.75 : 0,
           willChange: 'transform',
         }}
       >
@@ -96,31 +96,11 @@ export function CursorAura() {
           className="w-full h-full rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(255,0,61,0.09) 0%, rgba(255,80,0,0.04) 40%, transparent 70%)',
+              'radial-gradient(circle, rgba(255,0,61,0.07) 0%, rgba(255,80,0,0.03) 40%, transparent 70%)',
             filter: 'blur(72px)',
           }}
         />
       </div>
-
-      {/* Subtle ambient corner glow */}
-      <div
-        className="absolute -bottom-44 -right-36 w-[520px] h-[520px] rounded-full opacity-35"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(255,0,61,0.16) 0%, transparent 70%)',
-          filter: 'blur(50px)',
-        }}
-      />
-
-      {/* Ultra-subtle architectural grid */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.16) 1px, transparent 1px)',
-          backgroundSize: '80px 80px',
-        }}
-      />
     </div>
   );
 }

@@ -12,7 +12,7 @@ interface PageShellProps {
 
 function InfoPageShell({ eyebrow, title, subtitle, children }: PageShellProps) {
   return (
-    <div className="min-h-screen text-white pt-[112px] pb-20">
+    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
       <div className="max-w-4xl mx-auto px-6 lg:px-10">
         <AppLink
           to="/"
@@ -23,11 +23,11 @@ function InfoPageShell({ eyebrow, title, subtitle, children }: PageShellProps) {
         </AppLink>
 
         <div className="mt-6">
-          <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
+          <p className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
             <span className="text-[#DC1422] mr-2">/</span>
             {eyebrow}
           </p>
-          <h1 className="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight">{title}</h1>
+          <h1 className="mt-2.5 font-display uppercase text-4xl sm:text-5xl tracking-tight leading-[0.96]">{title}</h1>
           {subtitle && (
             <p className="mt-3 text-sm text-white/65 leading-relaxed max-w-2xl">{subtitle}</p>
           )}

@@ -5,7 +5,7 @@ import { AppLink } from '../lib/router';
 
 export function StoryPage() {
   return (
-    <div className="min-h-screen text-white pt-[112px] pb-20">
+    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
         <AppLink
           to="/"
@@ -26,13 +26,13 @@ export function StoryPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
+            <p className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
               <span className="text-[#DC1422] mr-2">/</span>
               OUR STORY
             </p>
-            <h1 className="mt-3 text-[36px] sm:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.05]">
+            <h1 className="mt-3 font-display uppercase text-[44px] sm:text-[56px] tracking-tight leading-[0.95]">
               More Than{' '}
-              <span className="font-editorial-italic font-normal text-[#DC1422]">
+              <span className="text-[#FF003D] text-glow-red">
                 Activewear.
               </span>
             </h1>

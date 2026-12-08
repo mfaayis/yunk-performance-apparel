@@ -4,17 +4,17 @@
   --font-display: "Anton", "Bebas Neue", sans-serif;
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #000000;
-  --color-carbon: #0c0c0e;
+  --color-obsidian: #080808;
+  --color-carbon: #0f0f10;
   --color-chalk: #f4f2ee;
-  --color-crimson: #ff003d;
-  --color-crimson-bright: #ff295c;
+  --color-crimson: #dc1422;
+  --color-crimson-bright: #ff003d;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #000000;
+    background-color: #080808;
     color: #ffffff;
   }
 

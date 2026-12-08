@@ -60,7 +60,7 @@ export function ProductPage({
   const related = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="min-h-screen text-white pt-[96px]">
+    <div className="min-h-screen bg-[#080808] text-white pt-[96px]">
       {/* Breadcrumb Bar */}
       <div className="border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-14 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -127,11 +127,11 @@ export function ProductPage({
 
           {/* Right Purchase Details */}
           <div className="lg:col-span-6 lg:sticky lg:top-24">
-            <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/60">
+            <p className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-white/60">
               <span className="text-[#DC1422] mr-1.5">/</span>
               {product.category} · {product.gsm}
             </p>
-            <h1 className="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h1 className="mt-2.5 font-display uppercase text-4xl sm:text-5xl tracking-tight leading-[0.96]">
               {product.name}
             </h1>
             <p className="mt-1 text-sm text-white/60">{product.subtitle}</p>
@@ -242,18 +242,19 @@ export function ProductPage({
       </section>
 
       {/* Related Products */}
-      <section className="py-14 border-t border-white/10">
+      <section className="bg-[#F4F2EE] text-[#111111] py-14 border-t border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
           <div className="flex items-center justify-between gap-4 mb-8">
             <div>
-              <p className="font-mono text-[10px] font-bold tracking-[0.4em] uppercase text-[#FF003D]">
-                / COMPLETE THE KIT
+              <p className="text-[11px] font-bold tracking-[0.14em] uppercase">
+                <span className="text-[#DC1422] mr-1.5">/</span>
+                COMPLETE THE KIT
               </p>
-              <h2 className="mt-1 font-display text-3xl uppercase">More From Drop 01</h2>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight">More From Drop 01</h2>
             </div>
             <AppLink
               to="/shop"
-              className="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.14em] uppercase hover:text-[#FF003D] transition-colors"
+              className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.12em] uppercase hover:text-[#DC1422] transition-colors"
             >
               <span>Shop All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -267,7 +268,7 @@ export function ProductPage({
                 to={`/product/${item.id}`}
                 className="group block"
               >
-                <div className="aspect-[1/1.02] rounded-[12px] overflow-hidden bg-[#111114] border border-white/10 group-hover:border-[#FF003D]/50 transition-colors">
+                <div className="aspect-[1/1.02] rounded-[12px] overflow-hidden bg-[#17171A]">
                   <img
                     src={item.variants[0].image}
                     alt={item.name}
@@ -277,12 +278,12 @@ export function ProductPage({
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-bold text-white group-hover:text-[#FF003D] transition-colors">
+                    <h3 className="text-sm font-bold group-hover:text-[#DC1422] transition-colors">
                       {item.name}
                     </h3>
-                    <p className="text-xs text-white/55">{item.subtitle}</p>
+                    <p className="text-xs text-[#555555]">{item.subtitle}</p>
                   </div>
-                  <span className="text-sm font-mono font-semibold text-white tabular-nums">
+                  <span className="text-sm font-semibold tabular-nums">
                     {formatINR(item.price)}
                   </span>
                 </div>

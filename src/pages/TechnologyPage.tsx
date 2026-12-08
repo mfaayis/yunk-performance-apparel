@@ -9,7 +9,7 @@ export function TechnologyPage() {
   const [previewState, setPreviewState] = useState<'relaxed' | 'stretched'>('stretched');
 
   return (
-    <div className="min-h-screen text-white pt-[112px] pb-20">
+    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
         <AppLink
           to="/"
@@ -21,13 +21,13 @@ export function TechnologyPage() {
 
         {/* Header */}
         <div className="mt-6 max-w-2xl">
-          <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
+          <p className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
             <span className="text-[#DC1422] mr-2">/</span>
             THE TECHNOLOGY
           </p>
-          <h1 className="mt-3 text-[36px] sm:text-[50px] font-extrabold tracking-[-0.03em] leading-[1.04]">
+          <h1 className="mt-3 font-display uppercase text-[44px] sm:text-[58px] tracking-tight leading-[0.94]">
             Stretch-Reveal{' '}
-            <span className="font-editorial-italic font-normal text-[#DC1422]">
+            <span className="text-[#FF003D] text-glow-red">
               Knit Architecture
             </span>
           </h1>

@@ -21,7 +21,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-black/60 text-white border-t border-white/10">
+    <footer className="w-full bg-[#080809] text-white border-t border-white/10">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14 pt-14 pb-10">
         {/* Top 5-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">

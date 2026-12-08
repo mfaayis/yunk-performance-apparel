@@ -80,8 +80,8 @@ export function Navbar({
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
         solidBar
-          ? 'bg-black border-b border-white/10'
-          : 'bg-gradient-to-b from-black/80 via-black/30 to-transparent'
+          ? 'bg-[#080808] border-b border-white/10'
+          : 'bg-gradient-to-b from-black/75 via-black/30 to-transparent'
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14 h-[74px] flex items-center justify-between gap-8">

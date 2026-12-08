@@ -275,20 +275,18 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen text-white flex flex-col">
+    <div className="min-h-screen bg-[#080808] text-white flex flex-col">
       <CursorAura />
-      <div className="relative z-10 flex-1 flex flex-col">
-        <Navbar
-          currentPath={pathname}
-          cartCount={totalCartCount}
-          products={PRODUCTS}
-          onOpenCart={() => setCartOpen(true)}
-        />
+      <Navbar
+        currentPath={pathname}
+        cartCount={totalCartCount}
+        products={PRODUCTS}
+        onOpenCart={() => setCartOpen(true)}
+      />
 
-        <main className="flex-1">{renderPage()}</main>
+      <main className="flex-1">{renderPage()}</main>
 
-        <Footer />
-      </div>
+      <Footer />
 
       {/* Global Interactive Overlays */}
       <CartDrawer
