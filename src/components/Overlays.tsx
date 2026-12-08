@@ -71,9 +71,9 @@ export function CartDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Bag">
-      <div className="fixed inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/55 backdrop-blur-md" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-[440px] bg-[#0D0D0F] text-white h-full flex flex-col border-l border-white/10 shadow-2xl">
+      <div className="relative z-10 w-full max-w-[440px] glass-dark-elevated text-white h-full flex flex-col border-l border-white/15">
         {/* Header */}
         <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
           <div>
@@ -473,9 +473,9 @@ export function SocialLightbox({ post, onClose }: SocialLightboxProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Instagram Post">
-      <div className="fixed inset-0 bg-black/80 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/65 backdrop-blur-md" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-lg bg-[#0E0E10] text-white border border-white/15 rounded-xl overflow-hidden shadow-2xl">
+      <div className="relative z-10 w-full max-w-lg glass-dark-elevated text-white rounded-2xl overflow-hidden">
         <button
           type="button"
           onClick={onClose}

@@ -27,31 +27,33 @@ export function StorySection() {
         </div>
 
         {/* Right Brand Manifesto Copy */}
-        <div className="lg:col-span-5 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-14 lg:py-20">
-          <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-white/90">
-            <span className="text-[#DC1422] font-extrabold text-[13px]" aria-hidden="true">
-              /
-            </span>
-            <span>OUR STORY</span>
+        <div className="lg:col-span-5 flex flex-col justify-center px-6 sm:px-10 lg:px-12 py-12 lg:py-16 ambient-crimson-bg">
+          <div className="glass-dark rounded-2xl p-7 sm:p-9">
+            <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-white/90">
+              <span className="text-[#DC1422] font-extrabold text-[13px]" aria-hidden="true">
+                /
+              </span>
+              <span>OUR STORY</span>
+            </div>
+
+            <h2 className="mt-3.5 text-[34px] lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
+              More Than
+              <br />
+              Activewear.
+            </h2>
+
+            <p className="mt-4 text-[14px] leading-[1.68] text-white/70 max-w-[375px]">
+              YUNK is built on the idea of movement — in and beyond the gym. Functional, versatile and made for a life in motion.
+            </p>
+
+            <AppLink
+              to="/story"
+              className="mt-7 inline-flex items-center gap-3 glass-pill px-5 py-2.5 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase text-white transition-all whitespace-nowrap"
+            >
+              <span>READ OUR STORY</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
+            </AppLink>
           </div>
-
-          <h2 className="mt-3.5 text-[36px] lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
-            More Than
-            <br />
-            Activewear.
-          </h2>
-
-          <p className="mt-4 text-[14px] leading-[1.68] text-white/65 max-w-[375px]">
-            YUNK is built on the idea of movement — in and beyond the gym. Functional, versatile and made for a life in motion.
-          </p>
-
-          <AppLink
-            to="/story"
-            className="mt-7 self-start inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.12em] uppercase text-white hover:text-[#DC1422] transition-colors whitespace-nowrap"
-          >
-            <span>READ OUR STORY</span>
-            <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-          </AppLink>
         </div>
       </div>
     </section>

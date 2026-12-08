@@ -12,7 +12,7 @@ interface PageShellProps {
 
 function InfoPageShell({ eyebrow, title, subtitle, children }: PageShellProps) {
   return (
-    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
+    <div className="min-h-screen bg-[#080808] ambient-crimson-bg text-white pt-[112px] pb-20">
       <div className="max-w-4xl mx-auto px-6 lg:px-10">
         <AppLink
           to="/"
@@ -33,7 +33,7 @@ function InfoPageShell({ eyebrow, title, subtitle, children }: PageShellProps) {
           )}
         </div>
 
-        <div className="mt-10 rounded-2xl border border-white/12 bg-[#0E0E10] p-6 sm:p-8">
+        <div className="mt-10 rounded-2xl glass-dark p-6 sm:p-8">
           {children}
         </div>
       </div>

@@ -78,10 +78,10 @@ export function Navbar({
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         solidBar
-          ? 'bg-[#080808]/95 backdrop-blur-md border-b border-white/10'
-          : 'bg-gradient-to-b from-black/75 via-black/30 to-transparent'
+          ? 'glass-nav'
+          : 'bg-gradient-to-b from-black/70 via-black/25 to-transparent'
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14 h-[74px] flex items-center justify-between gap-8">
@@ -94,15 +94,15 @@ export function Navbar({
           <YunkWordmark className="h-[19px]" />
         </AppLink>
 
-        {/* Zone 2: Center Navigation Links */}
+        {/* Zone 2: Center Apple-style Floating Glass Navigation Capsule */}
         <nav
-          className="hidden md:flex items-center gap-9 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90"
+          className="hidden md:flex items-center gap-7 px-6 py-2 rounded-full glass-pill text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90"
           aria-label="Main navigation"
         >
           <div className="relative flex items-center gap-1" ref={dropdownRef}>
             <AppLink
               to="/shop"
-              className={`py-2 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+              className={`py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
                 isShopActive ? 'text-white underline underline-offset-8 decoration-[#DC1422] decoration-2' : ''
               }`}
             >
@@ -113,7 +113,7 @@ export function Navbar({
               onClick={() => setShopOpen((prev) => !prev)}
               aria-expanded={shopOpen}
               aria-label="Toggle shop categories"
-              className="p-1 hover:text-white transition-colors"
+              className="p-0.5 hover:text-white transition-colors"
             >
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -123,13 +123,13 @@ export function Navbar({
             </button>
 
             {shopOpen && (
-              <div className="absolute left-0 top-full mt-2 w-48 bg-[#111112] border border-white/15 rounded-md shadow-2xl py-2 z-50">
+              <div className="absolute left-0 top-full mt-3.5 w-52 glass-dark-elevated rounded-2xl py-2 z-50 overflow-hidden">
                 {SHOP_CATEGORIES.map((cat) => (
                   <AppLink
                     key={cat.to}
                     to={cat.to}
                     onClick={() => setShopOpen(false)}
-                    className="block w-full text-left px-4 py-2.5 text-[11px] font-medium tracking-[0.1em] uppercase text-white/80 hover:text-white hover:bg-white/5 transition-colors"
+                    className="block w-full text-left px-4 py-2.5 text-[11px] font-medium tracking-[0.1em] uppercase text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     {cat.label}
                   </AppLink>
@@ -140,7 +140,7 @@ export function Navbar({
 
           <AppLink
             to="/collections"
-            className={`py-2 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+            className={`py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
               isCollectionsActive ? 'text-white underline underline-offset-8 decoration-[#DC1422] decoration-2' : ''
             }`}
           >
@@ -148,7 +148,7 @@ export function Navbar({
           </AppLink>
           <AppLink
             to="/technology"
-            className={`py-2 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+            className={`py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
               isTechActive ? 'text-white underline underline-offset-8 decoration-[#DC1422] decoration-2' : ''
             }`}
           >
@@ -156,7 +156,7 @@ export function Navbar({
           </AppLink>
           <AppLink
             to="/story"
-            className={`py-2 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+            className={`py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 ${
               isStoryActive ? 'text-white underline underline-offset-8 decoration-[#DC1422] decoration-2' : ''
             }`}
           >
@@ -165,11 +165,11 @@ export function Navbar({
         </nav>
 
         {/* Zone 3: Action Icons */}
-        <div className="flex items-center gap-5 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
-            className="text-white/90 hover:text-white transition-colors p-1.5"
+            className="text-white/90 hover:text-white transition-all p-2 rounded-full hover:bg-white/10"
             aria-label="Search apparel"
           >
             {searchOpen ? <X className="w-[18px] h-[18px]" /> : <Search className="w-[18px] h-[18px]" strokeWidth={1.7} />}
@@ -177,7 +177,7 @@ export function Navbar({
 
           <AppLink
             to="/account"
-            className="text-white/90 hover:text-white transition-colors p-1.5"
+            className="text-white/90 hover:text-white transition-all p-2 rounded-full hover:bg-white/10"
             aria-label="Account and orders"
           >
             <User className="w-[18px] h-[18px]" strokeWidth={1.7} />
@@ -186,12 +186,12 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenCart}
-            className="relative text-white/90 hover:text-white transition-colors p-1.5"
+            className="relative text-white/90 hover:text-white transition-all p-2 rounded-full hover:bg-white/10"
             aria-label={`Shopping bag with ${cartCount} items`}
           >
             <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.7} />
             {cartCount > 0 && (
-              <span className="absolute -top-0.5 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#DC1422] text-white text-[9px] font-bold flex items-center justify-center tabular-nums leading-none">
+              <span className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#DC1422] text-white text-[9px] font-bold flex items-center justify-center tabular-nums leading-none shadow-sm">
                 {cartCount}
               </span>
             )}
@@ -200,7 +200,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden text-white/90 hover:text-white p-1.5"
+            className="md:hidden text-white/90 hover:text-white p-2 rounded-full hover:bg-white/10"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -210,17 +210,17 @@ export function Navbar({
 
       {/* Expandable Live Search Drawer */}
       {searchOpen && (
-        <div className="border-t border-white/10 bg-[#0B0B0C]">
+        <div className="border-t border-white/12 glass-dark-elevated">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-14 py-6">
             <div className="relative max-w-xl">
-              <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-white/45 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Performance Tee, Compression, Tanks, Shorts..."
-                className="w-full bg-[#151517] border border-white/15 rounded-md pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/40"
+                className="w-full glass-dark rounded-full pl-11 pr-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-white/45"
               />
             </div>
 
@@ -234,13 +234,13 @@ export function Navbar({
                       setSearchOpen(false);
                       setSearchQuery('');
                     }}
-                    className="flex items-center gap-3.5 p-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-left transition-colors"
+                    className="flex items-center gap-3.5 p-2.5 rounded-2xl glass-dark hover:border-white/30 text-left transition-all"
                   >
                     <img
                       src={item.variants[0].image}
                       alt={item.name}
                       referrerPolicy="no-referrer"
-                      className="w-12 h-12 rounded object-cover bg-neutral-900 shrink-0"
+                      className="w-12 h-12 rounded-xl object-cover bg-neutral-900 shrink-0"
                     />
                     <div className="min-w-0">
                       <p className="text-xs font-semibold text-white truncate">{item.name}</p>
@@ -263,7 +263,7 @@ export function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#0B0B0C] px-6 py-5 space-y-4">
+        <div className="md:hidden border-t border-white/12 glass-dark-elevated px-6 py-5 space-y-4">
           <div className="flex flex-col space-y-3 text-xs font-semibold tracking-[0.14em] uppercase">
             <AppLink
               to="/shop"

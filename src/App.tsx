@@ -303,11 +303,11 @@ export default function App() {
         onClose={() => setActiveSocialPost(null)}
       />
 
-      {/* Subtle Add-to-Bag Toast */}
+      {/* Subtle Apple Dynamic Island-style Add-to-Bag Toast */}
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 right-6 z-50 bg-[#121214] border border-white/15 text-white px-4 py-3 rounded-lg shadow-2xl text-xs font-medium flex items-center gap-3"
+          className="fixed bottom-6 right-6 z-50 glass-dark-elevated text-white px-5 py-3 rounded-full text-xs font-medium flex items-center gap-3.5"
         >
           <span>{toast}</span>
           <button

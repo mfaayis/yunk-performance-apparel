@@ -73,7 +73,7 @@ export function CollectionSection({
                 return (
                   <article key={product.id} className="group flex flex-col">
                     {/* Dark Studio Image Card */}
-                    <div className="relative aspect-[1/1.02] w-full rounded-[12px] overflow-hidden bg-[#17171A] transition-transform duration-200 group-hover:-translate-y-0.5">
+                    <div className="relative aspect-[1/1.02] w-full rounded-[16px] overflow-hidden bg-[#17171A] border border-black/10 shadow-[0_18px_38px_-18px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:-translate-y-0.5">
                       <AppLink
                         to={productHref}
                         className="block w-full h-full"
@@ -89,14 +89,14 @@ export function CollectionSection({
                         />
                       </AppLink>
 
-                      {/* Subtle Quick Add CTA on hover */}
+                      {/* Frosted Glass Quick Add CTA on hover */}
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           onQuickAdd(product, variantIdx);
                         }}
-                        className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0B0B0B] px-3 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
+                        className="absolute bottom-3 right-3 glass-light-pill hover:bg-white text-[#0B0B0B] px-3.5 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150"
                       >
                         <Plus className="w-3 h-3" strokeWidth={2.5} />
                         <span>Quick Add</span>

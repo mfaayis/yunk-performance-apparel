@@ -60,68 +60,70 @@ export function TechnologySection() {
           </AppLink>
         </div>
 
-        {/* Right Relaxed -> Stretched Visual Comparison */}
-        <div className="lg:col-span-4 flex flex-col justify-center items-center px-6 sm:px-10 lg:px-12 py-12 lg:py-16 border-t lg:border-t-0 lg:border-l border-white/10">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3.5 w-full max-w-[360px]">
-            {/* RELAXED card */}
-            <AppLink
-              to="/technology"
-              onMouseEnter={() => setPreviewState('relaxed')}
-              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
-            >
-              <div
-                className={`rounded-[10px] overflow-hidden border transition-all duration-200 bg-[#080808] ${
-                  previewState === 'relaxed'
-                    ? 'border-white/70'
-                    : 'border-white/20 hover:border-white/45'
-                }`}
+        {/* Right Relaxed -> Stretched Glass Comparison Panel */}
+        <div className="lg:col-span-4 flex flex-col justify-center items-center px-6 sm:px-10 lg:px-10 py-10 lg:py-12 border-t lg:border-t-0 lg:border-l border-white/10 ambient-crimson-bg">
+          <div className="glass-dark rounded-2xl p-5 sm:p-6 w-full max-w-[390px]">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3.5 w-full">
+              {/* RELAXED card */}
+              <AppLink
+                to="/technology"
+                onMouseEnter={() => setPreviewState('relaxed')}
+                className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
               >
-                <StretchDetailCrop
-                  variant="relaxed"
-                  imgClassName="transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <span className="block mt-2.5 text-[10.5px] font-bold tracking-[0.12em] uppercase text-white/90">
-                RELAXED
-              </span>
-              <span className="block text-[10.5px] text-white/55">(Subtle)</span>
-            </AppLink>
+                <div
+                  className={`rounded-[12px] overflow-hidden border transition-all duration-200 bg-[#080808] ${
+                    previewState === 'relaxed'
+                      ? 'border-white/75'
+                      : 'border-white/20 hover:border-white/45'
+                  }`}
+                >
+                  <StretchDetailCrop
+                    variant="relaxed"
+                    imgClassName="transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <span className="block mt-2.5 text-[10.5px] font-bold tracking-[0.12em] uppercase text-white/90">
+                  RELAXED
+                </span>
+                <span className="block text-[10.5px] text-white/55">(Subtle)</span>
+              </AppLink>
 
-            {/* Arrow between states */}
-            <div className="pb-8 text-white/65" aria-hidden="true">
-              <ArrowRight className="w-4 h-4" strokeWidth={1.6} />
+              {/* Arrow between states */}
+              <div className="pb-8 text-white/65" aria-hidden="true">
+                <ArrowRight className="w-4 h-4" strokeWidth={1.6} />
+              </div>
+
+              {/* STRETCHED card */}
+              <AppLink
+                to="/technology"
+                onMouseEnter={() => setPreviewState('stretched')}
+                className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
+              >
+                <div
+                  className={`rounded-[12px] overflow-hidden border transition-all duration-200 bg-[#080808] ${
+                    previewState === 'stretched'
+                      ? 'border-white/80 shadow-[0_0_24px_rgba(220,20,34,0.28)]'
+                      : 'border-white/20 hover:border-white/45'
+                  }`}
+                >
+                  <StretchDetailCrop
+                    variant="stretched"
+                    imgClassName="transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <span className="block mt-2.5 text-[10.5px] font-bold tracking-[0.12em] uppercase text-white/90">
+                  STRETCHED
+                </span>
+                <span className="block text-[10.5px] text-white/55">(Color Reveal)</span>
+              </AppLink>
             </div>
 
-            {/* STRETCHED card */}
-            <AppLink
-              to="/technology"
-              onMouseEnter={() => setPreviewState('stretched')}
-              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
-            >
-              <div
-                className={`rounded-[10px] overflow-hidden border transition-all duration-200 bg-[#080808] ${
-                  previewState === 'stretched'
-                    ? 'border-white/75 shadow-[0_0_24px_rgba(220,20,34,0.22)]'
-                    : 'border-white/20 hover:border-white/45'
-                }`}
-              >
-                <StretchDetailCrop
-                  variant="stretched"
-                  imgClassName="transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <span className="block mt-2.5 text-[10.5px] font-bold tracking-[0.12em] uppercase text-white/90">
-                STRETCHED
-              </span>
-              <span className="block text-[10.5px] text-white/55">(Color Reveal)</span>
-            </AppLink>
+            <p className="mt-5 text-center text-[12px] leading-[1.6] text-white/65">
+              Stretch-reveal design.
+              <br />
+              Colour details that come alive in motion.
+            </p>
           </div>
-
-          <p className="mt-6 text-center text-[12px] leading-[1.6] text-white/55">
-            Stretch-reveal design.
-            <br />
-            Colour details that come alive in motion.
-          </p>
         </div>
       </div>
     </section>

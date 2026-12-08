@@ -27,14 +27,12 @@ export function TestimonialsAndSocial({ onSelectSocialPost }: TestimonialsAndSoc
               </div>
             </div>
 
-            {/* Right 3 Customer Reviews */}
-            <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/12">
-              {REVIEWS.map((review, index) => (
+            {/* Right 3 Frosted Glass Customer Reviews */}
+            <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {REVIEWS.map((review) => (
                 <blockquote
                   key={review.id}
-                  className={`${
-                    index === 0 ? 'pb-6 md:pb-0 md:pr-8' : index === 1 ? 'py-6 md:py-0 md:px-8' : 'pt-6 md:pt-0 md:pl-8'
-                  } flex flex-col justify-between`}
+                  className="glass-light rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div

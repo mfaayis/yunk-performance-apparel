@@ -125,7 +125,7 @@ export function Footer() {
             </p>
 
             <form onSubmit={handleSubmit} className="mt-4" noValidate>
-              <div className="flex items-stretch border border-white/25 rounded-[3px] overflow-hidden focus-within:border-white/70 transition-colors">
+              <div className="flex items-stretch glass-dark rounded-full overflow-hidden focus-within:border-white/60 transition-colors p-1">
                 <label htmlFor="yunk-newsletter-email" className="sr-only">
                   Email address
                 </label>
@@ -139,12 +139,12 @@ export function Footer() {
                     if (error) setError('');
                   }}
                   placeholder="Enter your email"
-                  className="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-[12.5px] text-white placeholder:text-white/40 focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent px-4 py-2 text-[12.5px] text-white placeholder:text-white/45 focus:outline-none"
                 />
                 <button
                   type="submit"
                   aria-label="Subscribe to newsletter"
-                  className="w-11 bg-white hover:bg-neutral-200 text-[#09090B] flex items-center justify-center shrink-0 transition-colors"
+                  className="w-10 h-9 rounded-full bg-white hover:bg-neutral-200 text-[#09090B] flex items-center justify-center shrink-0 transition-colors"
                 >
                   {subscribed ? (
                     <Check className="w-4 h-4" strokeWidth={2.4} />

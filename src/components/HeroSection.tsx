@@ -80,7 +80,7 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
               onClick={onWatchFilm}
               className="group inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.13em] uppercase text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
-              <span className="w-9 h-9 rounded-full border border-white/65 group-hover:border-white group-hover:bg-white/10 flex items-center justify-center transition-all">
+              <span className="w-10 h-10 rounded-full glass-pill flex items-center justify-center transition-all group-hover:scale-105">
                 <Play className="w-3 h-3 fill-white text-white ml-0.5" />
               </span>
               <span>WATCH FILM</span>
@@ -88,13 +88,20 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Right Side: Stretch-Reveal Fabric Detail Stack */}
-        <div className="hidden md:flex flex-col gap-3.5 w-[210px] lg:w-[232px] shrink-0">
+        {/* Right Side: Frosted Apple Glass Stretch-Reveal Panel */}
+        <div className="hidden md:flex flex-col gap-3.5 w-[236px] lg:w-[258px] shrink-0 glass-dark rounded-2xl p-3.5">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-[9.5px] font-bold tracking-[0.18em] uppercase text-white/75">
+              STRETCH-REVEAL
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#DC1422] shadow-[0_0_8px_#DC1422]" />
+          </div>
+
           {/* Card 1: Top Macro Seam Reveal */}
           <AppLink
             to="/technology"
             aria-label="Inspect stretch-reveal crimson mesh seam"
-            className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
+            className="group block w-full rounded-[12px] overflow-hidden border border-white/25 hover:border-white/75 transition-all shadow-xl"
           >
             <StretchDetailCrop
               variant="seam"
@@ -106,7 +113,7 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
           <AppLink
             to="/technology"
             aria-label="Inspect draped stretch-reveal panel"
-            className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
+            className="group block w-full rounded-[12px] overflow-hidden border border-white/25 hover:border-white/75 transition-all shadow-xl"
           >
             <StretchDetailCrop
               variant="drape"
@@ -122,10 +129,10 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
               className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
             >
               <div
-                className={`rounded-[8px] overflow-hidden border transition-all ${
+                className={`rounded-[10px] overflow-hidden border transition-all ${
                   activeState === 'relaxed'
                     ? 'border-white/85'
-                    : 'border-white/30 hover:border-white/65'
+                    : 'border-white/25 hover:border-white/65'
                 }`}
               >
                 <StretchDetailCrop
@@ -146,10 +153,10 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
               className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
             >
               <div
-                className={`rounded-[8px] overflow-hidden border transition-all ${
+                className={`rounded-[10px] overflow-hidden border transition-all ${
                   activeState === 'stretched'
                     ? 'border-white/85 shadow-[0_0_18px_rgba(220,20,34,0.28)]'
-                    : 'border-white/30 hover:border-white/65'
+                    : 'border-white/25 hover:border-white/65'
                 }`}
               >
                 <StretchDetailCrop
