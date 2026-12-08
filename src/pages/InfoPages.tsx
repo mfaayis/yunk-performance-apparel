@@ -12,7 +12,7 @@ interface PageShellProps {
 
 function InfoPageShell({ eyebrow, title, subtitle, children }: PageShellProps) {
   return (
-    <div className="min-h-screen bg-[#080808] ambient-crimson-bg text-white pt-[112px] pb-20">
+    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
       <div className="max-w-4xl mx-auto px-6 lg:px-10">
         <AppLink
           to="/"
@@ -33,7 +33,7 @@ function InfoPageShell({ eyebrow, title, subtitle, children }: PageShellProps) {
           )}
         </div>
 
-        <div className="mt-10 rounded-2xl glass-dark p-6 sm:p-8">
+        <div className="mt-10 rounded-2xl border border-white/12 bg-[#0E0E10] p-6 sm:p-8">
           {children}
         </div>
       </div>
@@ -195,7 +195,7 @@ export function SizeGuidePage() {
       subtitle="Tailored athletic taper through the chest and waist. Measurements shown in inches for garment flat-lay."
     >
       <div className="rounded-lg border border-white/10 overflow-hidden text-xs sm:text-sm">
-        <div className="grid grid-cols-4 bg-white/[0.04] px-4 py-3 font-bold uppercase tracking-wider text-white/70">
+        <div className="grid grid-cols-4 bg-[#151517] px-4 py-3 font-bold uppercase tracking-wider text-white/70">
           <span>Size</span>
           <span>Chest</span>
           <span>Length</span>

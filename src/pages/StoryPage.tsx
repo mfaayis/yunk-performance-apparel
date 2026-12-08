@@ -5,7 +5,7 @@ import { AppLink } from '../lib/router';
 
 export function StoryPage() {
   return (
-    <div className="min-h-screen bg-[#080808] ambient-crimson-bg text-white pt-[112px] pb-20">
+    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
         <AppLink
           to="/"
@@ -25,7 +25,7 @@ export function StoryPage() {
             />
           </div>
 
-          <div className="lg:col-span-5 glass-dark rounded-2xl p-6 sm:p-8">
+          <div className="lg:col-span-5">
             <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
               <span className="text-[#DC1422] mr-2">/</span>
               OUR STORY
@@ -80,7 +80,7 @@ export function StoryPage() {
               body: 'Tailored drape and 175 GSM structure transition cleanly from the training floor into daily movement.',
             },
           ].map((item) => (
-            <div key={item.index} className="p-6 rounded-2xl glass-dark">
+            <div key={item.index} className="p-6 rounded-xl bg-[#111113] border border-white/10">
               <span className="text-[11px] font-bold tracking-[0.16em] text-[#DC1422]">
                 {item.index}
               </span>

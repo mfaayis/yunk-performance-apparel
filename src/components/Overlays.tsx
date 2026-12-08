@@ -71,9 +71,9 @@ export function CartDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Bag">
-      <div className="fixed inset-0 bg-black/55 backdrop-blur-md" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/80" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-[440px] glass-dark-elevated text-white h-full flex flex-col border-l border-white/15">
+      <div className="relative z-10 w-full max-w-[440px] bg-[#0D0D0F] text-white h-full flex flex-col border-l border-white/10 shadow-2xl">
         {/* Header */}
         <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
           <div>
@@ -99,7 +99,7 @@ export function CartDrawer({
         {step === 'bag' && (
           <>
             {items.length > 0 && (
-              <div className="px-6 py-3 bg-white/[0.03] border-b border-white/10">
+              <div className="px-6 py-3 bg-[#141416] border-b border-white/10">
                 <p className="text-[11.5px] text-white/75">
                   {remainingForFreeShip === 0
                     ? 'You unlocked Free Express Shipping across India.'
@@ -273,7 +273,7 @@ export function CartDrawer({
                 />
               </div>
 
-              <div className="p-3.5 rounded bg-white/[0.04] border border-white/10 flex items-center justify-between text-xs">
+              <div className="p-3.5 rounded bg-[#141416] border border-white/10 flex items-center justify-between text-xs">
                 <span className="text-white/70">Payment Method</span>
                 <span className="font-semibold text-white">Pay on Delivery / UPI</span>
               </div>
@@ -314,7 +314,7 @@ export function CartDrawer({
             <p className="mt-2 text-xs text-white/65 leading-relaxed max-w-xs">
               Preparing shipment for {customerName}. Dispatch confirmation and tracking link will arrive via SMS.
             </p>
-            <div className="mt-6 w-full p-4 rounded-lg bg-white/[0.04] border border-white/10 text-left text-xs space-y-2">
+            <div className="mt-6 w-full p-4 rounded-lg bg-[#141416] border border-white/10 text-left text-xs space-y-2">
               <div className="flex justify-between">
                 <span className="text-white/55">Total Paid / COD</span>
                 <span className="font-bold tabular-nums">{formatINR(orderTotal)}</span>
@@ -383,7 +383,7 @@ export function FilmModal({ open, onClose }: { open: boolean; onClose: () => voi
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="YUNK Brand Campaign Film">
-      <div className="fixed inset-0 bg-black/85 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/85" onClick={onClose} />
 
       <div className="relative z-10 w-full max-w-4xl bg-[#09090B] border border-white/15 rounded-xl overflow-hidden shadow-2xl">
         <div className="relative aspect-video bg-black overflow-hidden">
@@ -400,7 +400,7 @@ export function FilmModal({ open, onClose }: { open: boolean; onClose: () => voi
             type="button"
             onClick={onClose}
             aria-label="Close film"
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#111113] hover:bg-black text-white flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -473,14 +473,14 @@ export function SocialLightbox({ post, onClose }: SocialLightboxProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Instagram Post">
-      <div className="fixed inset-0 bg-black/65 backdrop-blur-md" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/85" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-lg glass-dark-elevated text-white rounded-2xl overflow-hidden">
+      <div className="relative z-10 w-full max-w-lg bg-[#0E0E10] text-white border border-white/15 rounded-xl overflow-hidden shadow-2xl">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close gallery view"
-          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/65 text-white flex items-center justify-center hover:bg-black"
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-[#111113] text-white flex items-center justify-center hover:bg-black"
         >
           <X className="w-4 h-4" />
         </button>

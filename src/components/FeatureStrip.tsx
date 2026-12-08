@@ -33,23 +33,21 @@ export function FeatureStrip() {
   return (
     <section
       aria-label="Fabric performance highlights"
-      className="w-full bg-[#09090A] ambient-crimson-bg border-y border-white/10"
+      className="w-full bg-[#09090A] border-y border-white/10"
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-14 py-7 lg:py-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-14 py-6 lg:py-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
           {FEATURES.map(({ title, subtitle, Icon }) => (
             <div
               key={title}
-              className="glass-dark rounded-2xl flex items-center gap-4 px-5 py-4 transition-transform duration-200 hover:-translate-y-0.5"
+              className="flex items-center justify-start lg:justify-center gap-4 px-4 py-3.5 lg:py-1"
             >
-              <div className="w-11 h-11 rounded-xl glass-pill flex items-center justify-center shrink-0">
-                <Icon className="w-6 h-6 text-white/95" />
-              </div>
+              <Icon className="w-7 h-7 text-white/90 shrink-0" />
               <div>
                 <h2 className="text-[11px] font-bold tracking-[0.12em] uppercase text-white">
                   {title}
                 </h2>
-                <p className="text-[12px] text-white/60 mt-0.5 leading-snug">{subtitle}</p>
+                <p className="text-[12px] text-white/55 mt-0.5 leading-snug">{subtitle}</p>
               </div>
             </div>
           ))}

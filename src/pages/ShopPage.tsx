@@ -45,8 +45,8 @@ export function ShopPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F2EE] text-[#111111]">
-      {/* Dark Editorial Page Header with Ambient Glass Depth */}
-      <section className="bg-[#080808] ambient-crimson-bg text-white pt-[112px] pb-14 border-b border-white/10">
+      {/* Dark Editorial Page Header */}
+      <section className="bg-[#080808] text-white pt-[112px] pb-14 border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <AppLink
@@ -101,7 +101,7 @@ export function ShopPage({
             )}
           </div>
 
-          {/* URL-backed Frosted Glass Category Tabs */}
+          {/* URL-backed Category Tabs */}
           <div className="mt-8 flex flex-wrap items-center gap-2">
             {CATEGORY_ROUTES.map((cat) => {
               const target = cat.slug ? `${basePath}/${cat.slug}` : basePath;
@@ -110,10 +110,10 @@ export function ShopPage({
                 <AppLink
                   key={cat.value}
                   to={target}
-                  className={`px-4 py-2 rounded-full text-[11px] font-bold tracking-[0.1em] uppercase transition-all ${
+                  className={`px-4 py-2 rounded-full text-[11px] font-bold tracking-[0.1em] uppercase transition-colors ${
                     isActive
-                      ? 'bg-white text-[#09090B] shadow-lg'
-                      : 'glass-pill text-white/80 hover:text-white'
+                      ? 'bg-white text-[#09090B]'
+                      : 'bg-[#161618] text-white/75 hover:bg-[#222226] hover:text-white'
                   }`}
                 >
                   {cat.label}
@@ -160,7 +160,7 @@ export function ShopPage({
                     <button
                       type="button"
                       onClick={() => onQuickAdd(product, variantIdx)}
-                      className="absolute bottom-3 right-3 glass-light-pill hover:bg-white text-[#0B0B0B] px-3.5 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150"
+                      className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0B0B0B] px-3.5 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
                     >
                       <Plus className="w-3 h-3" strokeWidth={2.5} />
                       <span>Quick Add</span>

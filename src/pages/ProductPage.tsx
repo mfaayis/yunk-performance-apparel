@@ -60,7 +60,7 @@ export function ProductPage({
   const related = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-[#080808] ambient-crimson-bg text-white pt-[96px]">
+    <div className="min-h-screen bg-[#080808] text-white pt-[96px]">
       {/* Breadcrumb Bar */}
       <div className="border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-14 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -125,8 +125,8 @@ export function ProductPage({
             )}
           </div>
 
-          {/* Right Purchase Details (Frosted Glass Panel) */}
-          <div className="lg:col-span-6 lg:sticky lg:top-24 glass-dark rounded-2xl p-6 sm:p-8">
+          {/* Right Purchase Details */}
+          <div className="lg:col-span-6 lg:sticky lg:top-24">
             <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/60">
               <span className="text-[#DC1422] mr-1.5">/</span>
               {product.category} · {product.gsm}
@@ -196,7 +196,7 @@ export function ProductPage({
               </div>
 
               {showSizeGuide && (
-                <div className="mt-4 p-4 rounded-lg bg-white/[0.04] border border-white/10 text-xs">
+                <div className="mt-4 p-4 rounded-lg bg-[#141416] border border-white/10 text-xs">
                   <div className="grid grid-cols-4 font-bold text-white/60 pb-2 border-b border-white/10">
                     <span>Size</span>
                     <span>Chest</span>

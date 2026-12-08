@@ -9,7 +9,7 @@ export function TechnologyPage() {
   const [previewState, setPreviewState] = useState<'relaxed' | 'stretched'>('stretched');
 
   return (
-    <div className="min-h-screen bg-[#080808] ambient-crimson-bg text-white pt-[112px] pb-20">
+    <div className="min-h-screen bg-[#080808] text-white pt-[112px] pb-20">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
         <AppLink
           to="/"
@@ -39,7 +39,7 @@ export function TechnologyPage() {
         {/* Interactive Lab + Relaxed/Stretched Comparison */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Stretch Simulator */}
-          <div className="lg:col-span-7 rounded-2xl overflow-hidden glass-dark">
+          <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-white/15 bg-[#0C0C0E]">
             <div className="relative h-72 sm:h-96 overflow-hidden bg-[#060606]">
               <img
                 src={ASSETS.techMesh}
@@ -91,7 +91,7 @@ export function TechnologyPage() {
           </div>
 
           {/* Right Comparison Cards */}
-          <div className="lg:col-span-5 rounded-2xl glass-dark p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-2xl border border-white/15 bg-[#0C0C0E] p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/60">
                 DUAL-STATE RESPONSE
@@ -192,7 +192,7 @@ export function TechnologyPage() {
           ].map((pillar) => (
             <div
               key={pillar.title}
-              className="p-6 rounded-2xl glass-dark"
+              className="p-6 rounded-xl bg-[#111113] border border-white/10"
             >
               <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#DC1422]">
                 {pillar.title}
