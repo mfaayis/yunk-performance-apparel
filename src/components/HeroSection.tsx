@@ -20,10 +20,10 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
       <div className="absolute inset-0">
         <img
           src={ASSETS.heroAthlete}
-          alt="YUNK Performance Apparel athlete in matte black and crimson tee"
+          alt="YUNK Performance Apparel athletes in matte black and crimson stretch-reveal tees"
           referrerPolicy="no-referrer"
-          style={{ objectPosition: '58% 10%' }}
-          className="w-full h-full object-cover lg:-translate-x-[5%]"
+          style={{ objectPosition: '54% 12%' }}
+          className="w-full h-full object-cover lg:-translate-x-[1%]"
         />
 
         {/* Directional dark editorial scrim preserving vivid crimson ribbon sweep and athlete clarity */}
@@ -89,7 +89,7 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
         </div>
 
         {/* Right Side: Stretch-Reveal Fabric Detail Stack */}
-        <div className="hidden md:flex flex-col gap-3.5 w-[210px] lg:w-[232px] shrink-0">
+        <div className="hidden md:flex flex-col gap-3 w-[180px] lg:w-[196px] shrink-0">
           {/* Card 1: Top Macro Seam Reveal */}
           <AppLink
             to="/technology"
