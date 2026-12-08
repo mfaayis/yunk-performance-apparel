@@ -60,8 +60,31 @@ export function TechnologySection() {
           </AppLink>
         </div>
 
-        {/* Right Relaxed -> Stretched Visual Comparison */}
+        {/* Right Stretch-Reveal Detail & Relaxed -> Stretched Visual Comparison */}
         <div className="lg:col-span-4 flex flex-col justify-center items-center px-6 sm:px-10 lg:px-12 py-12 lg:py-16 border-t lg:border-t-0 lg:border-l border-white/10">
+          <div className="grid grid-cols-2 gap-3 w-full max-w-[360px] mb-5">
+            <AppLink
+              to="/technology"
+              aria-label="Inspect stretch-reveal crimson mesh seam"
+              className="group block rounded-[10px] overflow-hidden border border-white/20 hover:border-white/60 transition-all bg-[#080808]"
+            >
+              <StretchDetailCrop
+                variant="seam"
+                imgClassName="transition-transform duration-300 group-hover:scale-105"
+              />
+            </AppLink>
+            <AppLink
+              to="/technology"
+              aria-label="Inspect draped stretch-reveal panel"
+              className="group block rounded-[10px] overflow-hidden border border-white/20 hover:border-white/60 transition-all bg-[#080808]"
+            >
+              <StretchDetailCrop
+                variant="drape"
+                imgClassName="transition-transform duration-300 group-hover:scale-105"
+              />
+            </AppLink>
+          </div>
+
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3.5 w-full max-w-[360px]">
             {/* RELAXED card */}
             <AppLink

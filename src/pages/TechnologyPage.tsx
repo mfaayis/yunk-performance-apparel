@@ -103,7 +103,16 @@ export function TechnologyPage() {
                 When standing at rest, the matte obsidian outer ribs sit flush for a clean streetwear silhouette. Under overhead presses, rows, or sprints, the ribs part to expose the perforated colour mesh beneath.
               </p>
 
-              <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-3.5">
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <div className="rounded-[10px] overflow-hidden border border-white/15 bg-[#080808]">
+                  <StretchDetailCrop variant="seam" />
+                </div>
+                <div className="rounded-[10px] overflow-hidden border border-white/15 bg-[#080808]">
+                  <StretchDetailCrop variant="drape" />
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => {

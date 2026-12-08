@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { ASSETS } from '../data/catalog';
-import { StretchDetailCrop } from './StretchDetailCrop';
 import { AppLink } from '../lib/router';
 
 interface HeroSectionProps {
@@ -9,8 +8,6 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onWatchFilm }: HeroSectionProps) {
-  const [activeState, setActiveState] = useState<'relaxed' | 'stretched'>('stretched');
-
   return (
     <section
       id="top"
@@ -22,16 +19,16 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
           src={ASSETS.heroAthlete}
           alt="YUNK Performance Apparel athletes in matte black and crimson stretch-reveal tees"
           referrerPolicy="no-referrer"
-          style={{ objectPosition: '54% 12%' }}
-          className="w-full h-full object-cover lg:-translate-x-[1%]"
+          style={{ objectPosition: '55% 10%' }}
+          className="w-full h-full object-cover lg:translate-x-[5%]"
         />
 
-        {/* Directional dark editorial scrim preserving vivid crimson ribbon sweep and athlete clarity */}
+        {/* Directional dark editorial scrim preserving left-side typography contrast and crisp right-side athletes */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(90deg, rgba(6,6,6,0.78) 0%, rgba(6,6,6,0.34) 30%, rgba(6,6,6,0.04) 54%, rgba(6,6,6,0.52) 100%)',
+              'linear-gradient(90deg, rgba(6,6,6,0.84) 0%, rgba(6,6,6,0.48) 28%, rgba(6,6,6,0.04) 52%, rgba(6,6,6,0.16) 100%)',
           }}
         />
         <div
@@ -43,9 +40,9 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-14 pt-20 pb-14 flex items-center justify-between gap-8">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-14 pt-20 pb-14 flex items-center">
         {/* Left Editorial Lockup */}
-        <div className="max-w-[540px]">
+        <div className="max-w-[500px]">
           <p className="font-mono text-[10.5px] sm:text-[11px] font-medium tracking-[0.36em] uppercase text-white/85 mb-3.5">
             PERFORMANCE APPAREL
           </p>
@@ -85,84 +82,6 @@ export function HeroSection({ onWatchFilm }: HeroSectionProps) {
               </span>
               <span>WATCH FILM</span>
             </button>
-          </div>
-        </div>
-
-        {/* Right Side: Stretch-Reveal Fabric Detail Stack */}
-        <div className="hidden md:flex flex-col gap-3 w-[180px] lg:w-[196px] shrink-0">
-          {/* Card 1: Top Macro Seam Reveal */}
-          <AppLink
-            to="/technology"
-            aria-label="Inspect stretch-reveal crimson mesh seam"
-            className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
-          >
-            <StretchDetailCrop
-              variant="seam"
-              imgClassName="transition-transform duration-300 group-hover:scale-105"
-            />
-          </AppLink>
-
-          {/* Card 2: Middle Draped Crimson Channel */}
-          <AppLink
-            to="/technology"
-            aria-label="Inspect draped stretch-reveal panel"
-            className="group block w-full rounded-[10px] overflow-hidden border border-white/30 hover:border-white/80 transition-all shadow-2xl"
-          >
-            <StretchDetailCrop
-              variant="drape"
-              imgClassName="transition-transform duration-300 group-hover:scale-105"
-            />
-          </AppLink>
-
-          {/* Cards 3 & 4: Relaxed (Subtle) & Stretched (Color Reveal) */}
-          <div className="grid grid-cols-2 gap-3 pt-0.5">
-            <AppLink
-              to="/technology"
-              onMouseEnter={() => setActiveState('relaxed')}
-              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
-            >
-              <div
-                className={`rounded-[8px] overflow-hidden border transition-all ${
-                  activeState === 'relaxed'
-                    ? 'border-white/85'
-                    : 'border-white/30 hover:border-white/65'
-                }`}
-              >
-                <StretchDetailCrop
-                  variant="relaxed"
-                  imgClassName="transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <span className="block mt-2 text-[11px] leading-[1.3] font-medium text-white/90">
-                Relaxed
-                <br />
-                <span className="text-white/65">(Subtle)</span>
-              </span>
-            </AppLink>
-
-            <AppLink
-              to="/technology"
-              onMouseEnter={() => setActiveState('stretched')}
-              className="group block text-center focus-visible:outline-2 focus-visible:outline-white rounded-lg"
-            >
-              <div
-                className={`rounded-[8px] overflow-hidden border transition-all ${
-                  activeState === 'stretched'
-                    ? 'border-white/85 shadow-[0_0_18px_rgba(220,20,34,0.28)]'
-                    : 'border-white/30 hover:border-white/65'
-                }`}
-              >
-                <StretchDetailCrop
-                  variant="stretched"
-                  imgClassName="transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <span className="block mt-2 text-[11px] leading-[1.3] font-medium text-white/90">
-                Stretched
-                <br />
-                <span className="text-white/65">(Color Reveal)</span>
-              </span>
-            </AppLink>
           </div>
         </div>
       </div>
