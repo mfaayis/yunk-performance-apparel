@@ -22,11 +22,11 @@ export function Footer() {
 
   return (
     <footer className="w-full bg-[#080809] text-white border-t border-white/10">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-14 pt-14 pb-10">
-        {/* Top 5-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-14 pt-12 sm:pt-14 pb-10">
+        {/* Top 5-Column Grid (2-col on mobile for link groups) */}
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
           {/* Col 1: Brand */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 md:col-span-1 lg:col-span-3">
             <AppLink to="/" className="inline-block text-white" aria-label="YUNK Home">
               <YunkWordmark className="h-[18px]" />
             </AppLink>
@@ -36,7 +36,7 @@ export function Footer() {
           </div>
 
           {/* Col 2: SHOP */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white">
               SHOP
             </h3>
@@ -58,7 +58,7 @@ export function Footer() {
           </div>
 
           {/* Col 3: ABOUT */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white">
               ABOUT
             </h3>
@@ -87,7 +87,7 @@ export function Footer() {
           </div>
 
           {/* Col 4: HELP */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white">
               HELP
             </h3>
@@ -116,7 +116,7 @@ export function Footer() {
           </div>
 
           {/* Col 5: STAY IN THE LOOP */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 md:col-span-1 lg:col-span-3">
             <h3 className="text-[11px] font-bold tracking-[0.14em] uppercase text-white">
               STAY IN THE LOOP
             </h3>

@@ -84,7 +84,7 @@ export function Navbar({
           : 'bg-gradient-to-b from-black/75 via-black/30 to-transparent'
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-14 h-[74px] flex items-center justify-between gap-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 h-[64px] md:h-[74px] flex items-center justify-between gap-3 md:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <AppLink
           to="/"
@@ -165,7 +165,7 @@ export function Navbar({
         </nav>
 
         {/* Zone 3: Action Icons */}
-        <div className="flex items-center gap-5 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-5 shrink-0">
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
@@ -263,35 +263,49 @@ export function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#0B0B0C] px-6 py-5 space-y-4">
-          <div className="flex flex-col space-y-3 text-xs font-semibold tracking-[0.14em] uppercase">
+        <div className="md:hidden border-t border-white/10 bg-[#0B0B0C] px-5 py-5 space-y-4">
+          <div className="flex flex-col space-y-2.5 text-xs font-semibold tracking-[0.14em] uppercase">
             <AppLink
               to="/shop"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-left py-1.5 text-white/90"
+              className="text-left py-2 text-white/90 border-b border-white/10"
             >
               Shop All
             </AppLink>
             <AppLink
+              to="/shop/new"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-left py-2 text-white/75 border-b border-white/10"
+            >
+              New Arrivals
+            </AppLink>
+            <AppLink
               to="/collections"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 text-white/90"
+              className="py-2 text-white/90 border-b border-white/10"
             >
               Collections
             </AppLink>
             <AppLink
               to="/technology"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 text-white/90"
+              className="py-2 text-white/90 border-b border-white/10"
             >
               Technology
             </AppLink>
             <AppLink
               to="/story"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 text-white/90"
+              className="py-2 text-white/90 border-b border-white/10"
             >
               Our Story
+            </AppLink>
+            <AppLink
+              to="/account"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2 text-white/75"
+            >
+              Account &amp; Orders
             </AppLink>
           </div>
         </div>

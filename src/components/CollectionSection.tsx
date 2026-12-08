@@ -27,13 +27,104 @@ export function CollectionSection({
     setPageStart((prev) => (prev <= 0 ? maxStart : prev - 1));
   };
 
+  const renderCard = (product: Product, mobileSnap = false) => {
+    const variantIdx = selectedVariants[product.id] ?? 0;
+    const activeVariant = product.variants[variantIdx] ?? product.variants[0];
+    const productHref = `/product/${product.id}?variant=${variantIdx}`;
+
+    return (
+      <article
+        key={mobileSnap ? `m-${product.id}` : product.id}
+        className={`group flex flex-col ${
+          mobileSnap ? 'w-[74vw] max-w-[290px] shrink-0 snap-start' : ''
+        }`}
+      >
+        {/* Dark Studio Image Card */}
+        <div className="relative aspect-[1/1.02] w-full rounded-[12px] overflow-hidden bg-[#17171A] transition-transform duration-200 group-hover:-translate-y-0.5">
+          <AppLink
+            to={productHref}
+            className="block w-full h-full"
+            aria-label={`View ${product.name} — ${activeVariant.name}`}
+          >
+            <img
+              src={activeVariant.image}
+              alt={`${product.name} — ${activeVariant.name}`}
+              referrerPolicy="no-referrer"
+              className={`w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] ${
+                activeVariant.filterClass ?? ''
+              }`}
+            />
+          </AppLink>
+
+          {/* Touch-visible on mobile, hover-revealed on desktop */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onQuickAdd(product, variantIdx);
+            }}
+            className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0B0B0B] px-3 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-95 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
+          >
+            <Plus className="w-3 h-3" strokeWidth={2.5} />
+            <span>Quick Add</span>
+          </button>
+        </div>
+
+        {/* Product Info & Swatches Row */}
+        <div className="mt-3 flex items-start justify-between gap-2 px-0.5">
+          <AppLink to={productHref} className="text-left group/title">
+            <h3 className="text-[13.5px] font-bold text-[#111111] group-hover/title:text-[#DC1422] transition-colors leading-snug">
+              {product.name}
+            </h3>
+            <p className="text-[13px] font-medium text-[#555555] tabular-nums mt-0.5">
+              {formatINR(product.price)}
+            </p>
+          </AppLink>
+
+          {/* Color Swatch Dots */}
+          <div
+            className="flex items-center gap-1.5 pt-1 shrink-0"
+            role="radiogroup"
+            aria-label={`Color options for ${product.name}`}
+          >
+            {product.variants.map((variant, idx) => {
+              const isSelected = idx === variantIdx;
+              return (
+                <button
+                  key={variant.id}
+                  type="button"
+                  onClick={() =>
+                    setSelectedVariants((prev) => ({
+                      ...prev,
+                      [product.id]: idx,
+                    }))
+                  }
+                  aria-label={variant.name}
+                  aria-checked={isSelected}
+                  role="radio"
+                  title={variant.name}
+                  className={`w-[14px] h-[14px] rounded-full transition-transform ${
+                    isSelected
+                      ? 'ring-[1.5px] ring-offset-[2px] ring-offset-[#F4F2EE] ring-[#111111] scale-105'
+                      : 'hover:scale-110'
+                  }`}
+                  style={{ backgroundColor: variant.hex }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section
       id="collection"
-      className="w-full bg-[#F4F2EE] text-[#111111] py-16 lg:py-22"
+      className="w-full bg-[#F4F2EE] text-[#111111] py-14 sm:py-16 lg:py-22"
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center gap-10 lg:gap-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-14">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-8">
           {/* Left Editorial Intro */}
           <div className="w-full lg:w-[260px] xl:w-[285px] shrink-0">
             <div className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#111111]">
@@ -49,111 +140,31 @@ export function CollectionSection({
               Essentials
             </h2>
 
-            <p className="mt-4 text-[14px] leading-[1.6] text-[#4E4E4E] max-w-[235px]">
+            <p className="mt-4 text-[14px] leading-[1.6] text-[#4E4E4E] max-w-[260px]">
               Training apparel designed for comfort, mobility and style.
             </p>
 
             <AppLink
               to="/shop"
-              className="mt-7 bg-[#0B0B0B] hover:bg-[#232325] text-white px-7 py-3.5 rounded-[5px] text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center gap-3.5 transition-colors whitespace-nowrap"
+              className="mt-6 sm:mt-7 bg-[#0B0B0B] hover:bg-[#232325] text-white px-7 py-3.5 rounded-[5px] text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center gap-3.5 transition-colors whitespace-nowrap"
             >
               <span>SHOP ALL</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
             </AppLink>
           </div>
 
-          {/* Right Product Grid + Carousel Arrow */}
-          <div className="w-full flex-1 min-w-0 flex items-center gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 flex-1">
-              {visibleProducts.map((product) => {
-                const variantIdx = selectedVariants[product.id] ?? 0;
-                const activeVariant = product.variants[variantIdx] ?? product.variants[0];
-                const productHref = `/product/${product.id}?variant=${variantIdx}`;
+          {/* Mobile Horizontal Snap Carousel (shows all products) */}
+          <div className="sm:hidden w-full -mx-5 px-5 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2">
+            {products.map((product) => renderCard(product, true))}
+          </div>
 
-                return (
-                  <article key={product.id} className="group flex flex-col">
-                    {/* Dark Studio Image Card */}
-                    <div className="relative aspect-[1/1.02] w-full rounded-[12px] overflow-hidden bg-[#17171A] transition-transform duration-200 group-hover:-translate-y-0.5">
-                      <AppLink
-                        to={productHref}
-                        className="block w-full h-full"
-                        aria-label={`View ${product.name} — ${activeVariant.name}`}
-                      >
-                        <img
-                          src={activeVariant.image}
-                          alt={`${product.name} — ${activeVariant.name}`}
-                          referrerPolicy="no-referrer"
-                          className={`w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] ${
-                            activeVariant.filterClass ?? ''
-                          }`}
-                        />
-                      </AppLink>
-
-                      {/* Subtle Quick Add CTA on hover */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onQuickAdd(product, variantIdx);
-                        }}
-                        className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0B0B0B] px-3 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
-                      >
-                        <Plus className="w-3 h-3" strokeWidth={2.5} />
-                        <span>Quick Add</span>
-                      </button>
-                    </div>
-
-                    {/* Product Info & Swatches Row */}
-                    <div className="mt-3 flex items-start justify-between gap-2 px-0.5">
-                      <AppLink to={productHref} className="text-left group/title">
-                        <h3 className="text-[13.5px] font-bold text-[#111111] group-hover/title:text-[#DC1422] transition-colors leading-snug">
-                          {product.name}
-                        </h3>
-                        <p className="text-[13px] font-medium text-[#555555] tabular-nums mt-0.5">
-                          {formatINR(product.price)}
-                        </p>
-                      </AppLink>
-
-                      {/* Color Swatch Dots */}
-                      <div
-                        className="flex items-center gap-1.5 pt-1 shrink-0"
-                        role="radiogroup"
-                        aria-label={`Color options for ${product.name}`}
-                      >
-                        {product.variants.map((variant, idx) => {
-                          const isSelected = idx === variantIdx;
-                          return (
-                            <button
-                              key={variant.id}
-                              type="button"
-                              onClick={() =>
-                                setSelectedVariants((prev) => ({
-                                  ...prev,
-                                  [product.id]: idx,
-                                }))
-                              }
-                              aria-label={variant.name}
-                              aria-checked={isSelected}
-                              role="radio"
-                              title={variant.name}
-                              className={`w-[13px] h-[13px] rounded-full transition-transform ${
-                                isSelected
-                                  ? 'ring-[1.5px] ring-offset-[2px] ring-offset-[#F4F2EE] ring-[#111111] scale-105'
-                                  : 'hover:scale-110'
-                              }`}
-                              style={{ backgroundColor: variant.hex }}
-                            />
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+          {/* Desktop / Tablet 3-Up Grid + Carousel Controls */}
+          <div className="hidden sm:flex w-full flex-1 min-w-0 items-center gap-4">
+            <div className="grid grid-cols-3 gap-5 flex-1">
+              {visibleProducts.map((product) => renderCard(product, false))}
             </div>
 
-            {/* Carousel Controls */}
-            <div className="hidden sm:flex flex-col items-center gap-2 shrink-0 self-center -mt-10">
+            <div className="flex flex-col items-center gap-2 shrink-0 self-center -mt-10">
               <button
                 type="button"
                 onClick={handleNext}

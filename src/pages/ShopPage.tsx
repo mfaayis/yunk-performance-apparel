@@ -160,7 +160,7 @@ export function ShopPage({
                     <button
                       type="button"
                       onClick={() => onQuickAdd(product, variantIdx)}
-                      className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0B0B0B] px-3.5 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
+                      className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0B0B0B] px-3.5 py-1.5 rounded-full text-[10.5px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-1 opacity-95 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-150 shadow-md"
                     >
                       <Plus className="w-3 h-3" strokeWidth={2.5} />
                       <span>Quick Add</span>
